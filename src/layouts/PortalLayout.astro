@@ -39,7 +39,7 @@ const pageTitle = title || config.title
   const stored = window.localStorage.getItem('jindian:sidebar-collapsed')
   if (stored === 'true') shell?.classList.add('is-collapsed')
   window.addEventListener('jindian:sidebar-toggle', (event) => {
-    const collapsed = Boolean(event.detail)
+    const collapsed = Boolean((event as CustomEvent<boolean>).detail)
     shell?.classList.toggle('is-collapsed', collapsed)
     window.localStorage.setItem('jindian:sidebar-collapsed', String(collapsed))
   })

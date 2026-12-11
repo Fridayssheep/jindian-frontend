@@ -53,11 +53,12 @@ const records = [
   @media (max-width: 620px) { .catalog-heading { align-items: flex-start; flex-direction: column; } .catalog-search { align-items: stretch; flex-direction: column; } .catalog-search label { min-width: 0; } .search-actions { justify-content: flex-end; } }
 </style>
 <script>
-  const root = document.querySelector('[data-project-search]')
-  const empty = document.querySelector('[data-empty]')
-  const results = document.querySelector('[data-results]')
-  const rows = Array.from(document.querySelectorAll('tbody tr'))
-  root?.addEventListener('submit', (event) => {
+  const root = document.querySelector<HTMLFormElement>('[data-project-search]')
+  const empty = document.querySelector<HTMLElement>('[data-empty]')
+  const results = document.querySelector<HTMLElement>('[data-results]')
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('tbody tr'))
+  if (!root || !empty) throw new Error('项目目录查询表单未挂载')
+  root.addEventListener('submit', (event) => {
     event.preventDefault()
     const data = new FormData(root)
     const name = String(data.get('name') || '').trim()
@@ -69,5 +70,5 @@ const records = [
     rows.forEach((row) => { const match = (!name || row.dataset.name?.includes(name)) && (!location || row.dataset.location?.includes(location)); row.hidden = !match; if (match) visible += 1 })
     empty.textContent = visible ? '' : '没有匹配的示例记录'; empty.hidden = Boolean(visible); if (results) results.hidden = !visible
   })
-  root?.addEventListener('reset', () => { rows.forEach(row => { row.hidden = false }); empty.textContent = '请输入项目名称或所在地开始查询'; empty.hidden = false; if (results) results.hidden = true })
+  root.addEventListener('reset', () => { rows.forEach(row => { row.hidden = false }); empty.textContent = '请输入项目名称或所在地开始查询'; empty.hidden = false; if (results) results.hidden = true })
 </script>

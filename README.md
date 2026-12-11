@@ -25,6 +25,7 @@ pnpm build
 - `/public/projects/`
 - `/external-entrustment/`
 - `/e/preview/`
-- `/login.html`
+- `/login/`（Astro 登录页）
+- `/login.html`（兼容旧入口，跳转到 `/login/`）
 
 详细边界和迁移阶段见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。

@@ -6,7 +6,7 @@
 
 - 新建独立 `jindian-frontend` 工程，使用 Astro、TypeScript 和 Vue integration。
 - 建立投标、管理、品牌、运营、合作方公共目录五个内部入口。
-- 保留登录入口 `/login.html`、外部委托入口 `/external/entrustment` 和短链接预览路径 `/e/preview/`。
+- 保留旧登录入口 `/login.html`，并将 Astro 登录页放在 `/login/`；外部委托入口和短链接预览路径继续保留。
 - 建立共享 PortalLayout、侧栏、顶栏、门户主题色、响应式断点和 Hash 链接兼容层。
 - 迁移合作方公共目录的只读查询基线，保留公开字段范围、脱敏编号和中英文输入约束。
 
@@ -14,6 +14,7 @@
 
 - 旧 `jindianPrototype` 未修改，继续作为原有行为、接口和视觉基线。
 - 本阶段页面不读取或写入真实业务 API，登录和外部委托只建立入口壳。
+- `/login.html` 是静态兼容入口，会跳转到 `/login/`，避免 Astro 静态目录格式把它生成成 `/login.html/index.html`。
 - `/e/[shortCode]` 目前只静态生成 `preview` 预览路径，任意短码解析和真实填写流程待外部委托阶段接入。
 - 公共目录当前使用合成示例数据，真实服务端字段白名单和授权适配待公共目录正式迁移时接入。
 
