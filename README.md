@@ -1,0 +1,30 @@
+# jindian-frontend
+
+JinDian 的 Astro + TypeScript 渐进式前端重构工程。
+
+当前阶段只建立新的多门户壳层和公共目录迁移基线。旧 Vue/Vite 工程 `../jindianPrototype` 保持不变，继续作为行为、接口和截图基线。
+
+## 开发与验证
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm check
+pnpm build
+```
+
+构建和浏览器验证按工作区约定在 `192.168.50.3` 测试机执行。本机只做静态阅读和文本检查。
+
+## 入口
+
+- `/bid/`
+- `/admin/`
+- `/brand/`
+- `/operations/`
+- `/public/`
+- `/public/projects/`
+- `/external-entrustment/`
+- `/e/preview/`
+- `/login.html`
+
+详细边界和迁移阶段见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。

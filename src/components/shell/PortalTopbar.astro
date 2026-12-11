@@ -1,0 +1,23 @@
+---
+import { type PortalKey } from '../../portals/config'
+interface Props { title: string; activeTitle: string; homePath: string; portal: PortalKey }
+const { title, activeTitle, homePath } = Astro.props
+---
+<header class="portal-topbar">
+  <div class="portal-location"><nav aria-label="当前位置"><a href={homePath}>{title}</a><span aria-hidden="true">/</span><span title={activeTitle} aria-current="page">{activeTitle}</span></nav></div>
+  <div class="portal-context" aria-label="当前业务上下文"><span class="context-dot"></span><span>当前工作空间</span></div>
+  <div class="portal-session"><span class="portal-session-name">演示工作区</span><a class="portal-session-action" href="/login.html">登录入口</a></div>
+</header>
+<style>
+  .portal-topbar { height: 64px; display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, auto) auto; gap: 16px; align-items: center; padding: 0 var(--workspace-inline-gap); background: #fff; border-bottom: 1px solid #e2e7ee; color: #718094; font-size: 12px; }
+  .portal-location, .portal-location nav { min-width: 0; display: flex; align-items: center; gap: 12px; white-space: nowrap; overflow: hidden; }
+  .portal-location nav > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  .portal-location a { flex-shrink: 0; color: #52647a; }
+  .portal-context { display: flex; align-items: center; gap: 8px; color: #6f8094; }
+  .context-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+  .portal-session { min-width: 0; display: flex; align-items: center; gap: 12px; }
+  .portal-session-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portal-session-action { color: var(--primary); }
+  @media (max-width: 1150px) { .portal-topbar { padding-inline: 20px; gap: 10px; } .portal-location nav > a, .portal-location nav > span:first-of-type { display: none; } .portal-session-name { max-width: 110px; } }
+  @media (max-width: 820px) { .portal-topbar { height: auto; min-height: 64px; grid-template-columns: minmax(0, 1fr) auto; padding-inline: 18px; } .portal-context { grid-column: 1 / -1; padding: 10px 0 12px; border-top: 1px solid #edf0f5; } .portal-session-name { display: none; } }
+</style>

@@ -1,0 +1,19 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro'
+import { portalKeys, portals, type PortalKey } from '../../portals/config'
+export function getStaticPaths() { return portalKeys.map((portal) => ({ params: { portal }, props: { portal } })) }
+const portal = Astro.props.portal as PortalKey
+const config = portals[portal]
+---
+<PortalLayout portal={portal} activePath={config.menus[0]?.path || '/'} title={config.title}>
+  <section class="page-heading"><div><p class="eyebrow">JINDIAN WORKSPACE</p><h1>{config.title}</h1><p>Astro 迁移基座已经就绪，现有业务页面会按门户逐步接入。</p></div></section>
+  <section class="panel panel-body intro-panel"><h2>迁移中的工作空间</h2><p>当前页面保留原门户的布局、主色、导航和响应式节奏。业务操作仍以原 Vue 工程为行为基线，后续页面会以 Vue island 或 Astro 页面逐个替换。</p><div class="migration-note"><strong>当前阶段</strong><span>共享壳层和入口兼容</span></div></section>
+</PortalLayout>
+<style>
+  .eyebrow { margin-bottom: 7px; color: #8493a4; font-size: 10px; letter-spacing: 1.5px; }
+  .intro-panel { max-width: 900px; }
+  .intro-panel h2 { margin-bottom: 12px; font-size: 18px; }
+  .intro-panel p { color: #718094; line-height: 1.8; }
+  .migration-note { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--primary), white 75%); border-radius: 4px; background: color-mix(in srgb, var(--primary), white 95%); color: var(--primary); font-size: 12px; }
+  .migration-note strong { font-weight: 600; }
+</style>

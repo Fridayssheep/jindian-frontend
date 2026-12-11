@@ -1,0 +1,6 @@
+---
+export function getStaticPaths() { return [{ params: { shortCode: 'preview' } }] }
+const { shortCode } = Astro.params
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>外部委托填写 · 今典</title></head><body><main><p>短链接 <strong>{shortCode}</strong> 的填写页面将在外部委托迁移阶段接入。</p><a href="/external-entrustment/">返回外部委托入口</a></main></body></html>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2f5;color:#293647;font:14px 'Microsoft YaHei','PingFang SC',Arial,sans-serif}main{width:min(580px,calc(100vw - 36px));padding:28px;border:1px solid #dce4eb;border-radius:12px;background:#fff}p{color:#718094;line-height:1.8}a{color:#405e79;text-decoration:none}</style>

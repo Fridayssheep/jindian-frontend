@@ -1,0 +1,73 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro'
+const records = [
+  { name: '滨江智创产业园一期工程', code: 'JDP**1426', location: '浙江省杭州市滨江区', type: '房屋建筑工程', status: '已发布' },
+  { name: '西湖科创中心改造工程', code: 'JDP**2781', location: '浙江省杭州市西湖区', type: '房屋建筑工程', status: '已发布' },
+  { name: '钱塘区排涝泵站更新工程', code: 'JDP**4602', location: '浙江省杭州市钱塘区', type: '市政公用工程', status: '已发布' },
+]
+---
+<PortalLayout portal="public" activePath="/projects" title="项目公共目录" description="项目公共目录">
+  <section class="catalog-page">
+    <header class="catalog-heading"><div><p class="catalog-kicker">PUBLIC PROJECT DIRECTORY</p><h1>项目公共目录</h1><p class="catalog-subtitle">公开字段查询 · 仅展示获准的项目基础信息</p></div><span class="catalog-badge">只读公开投影</span></header>
+    <div class="prototype-notice" role="status"><strong>迁移基线 · 合成示例数据</strong><span>当前页面延续原型的公开字段边界，不读取或写入真实业务数据。后续接入合作方 API 时保留服务端字段白名单与授权语义。</span></div>
+    <section class="field-boundary" aria-label="公共字段范围"><div class="boundary-title"><span class="boundary-mark"></span>项目公开字段白名单</div><div class="boundary-tags"><span>项目标准名称</span><span>脱敏项目编号</span><span>项目所在地</span><span>项目类型</span></div><p>编号只展示前三位与后四位；页面只按项目名称或所在地查询。</p></section>
+    <section class="catalog-panel">
+      <form class="catalog-search" data-project-search><label>项目名称<input name="name" placeholder="至少输入 2 个字符" maxlength="80" /></label><label>所在地<input name="location" placeholder="至少输入 2 个字符" maxlength="80" /></label><div class="search-actions"><button type="submit">查询</button><button type="reset" class="secondary">重置</button></div></form>
+      <p class="catalog-hint">至少填写一个条件，每个已填写条件不少于 2 个字符。</p><div class="catalog-empty" data-empty>请输入项目名称或所在地开始查询</div>
+      <div class="table-wrap" hidden data-results><table><thead><tr><th>项目标准名称</th><th>脱敏项目编号</th><th>项目所在地</th><th>项目类型</th><th>发布状态</th></tr></thead><tbody>{records.map(record => <tr data-name={record.name} data-location={record.location}><td>{record.name}</td><td>{record.code}</td><td>{record.location}</td><td>{record.type}</td><td><span class="status-pill"><i></i>{record.status}</span></td></tr>)}</tbody></table></div>
+    </section>
+  </section>
+</PortalLayout>
+<style>
+  .catalog-page { max-width: 1560px; color: #293647; }
+  .catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+  .catalog-heading h1 { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: .3px; }
+  .catalog-kicker { margin-bottom: 6px; color: #8493a4; font-size: 10px; letter-spacing: 1.5px; }
+  .catalog-subtitle { margin-top: 7px; color: #788697; font-size: 12px; line-height: 1.7; }
+  .catalog-badge { padding: 6px 10px; border: 1px solid #cfe3dc; border-radius: 20px; background: #f0f8f5; color: #277768; font-size: 11px; white-space: nowrap; }
+  .prototype-notice { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; align-items: start; padding: 13px 16px; margin-bottom: 14px; border: 1px solid #ecd9ad; border-left: 3px solid #c48a30; background: #fffaf0; color: #80663b; font-size: 12px; line-height: 1.8; }
+  .prototype-notice strong { color: #88611d; font-weight: 600; }
+  .field-boundary { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; padding: 15px 18px; margin-bottom: 16px; border: 1px solid #e2e8f0; border-radius: 5px; background: #f7f9fc; }
+  .boundary-title { display: flex; align-items: center; gap: 9px; padding-top: 2px; color: #40536c; font-size: 12px; font-weight: 600; }
+  .boundary-mark { width: 3px; height: 14px; border-radius: 2px; background: #38817a; }
+  .boundary-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+  .boundary-tags span { padding: 4px 9px; border: 1px solid #dce5ef; border-radius: 4px; background: #fff; color: #536c86; font-size: 11px; }
+  .field-boundary p { grid-column: 2; margin-top: -6px; color: #7d8a9b; font-size: 11px; line-height: 1.8; }
+  .catalog-panel { overflow: hidden; border: 1px solid #e1e6ed; border-radius: 5px; background: #fff; }
+  .catalog-search { display: flex; align-items: flex-end; gap: 12px; padding: 18px; border-bottom: 1px solid #edf0f4; }
+  .catalog-search label { display: grid; gap: 6px; min-width: 220px; color: #536176; font-size: 12px; }
+  .catalog-search input { height: 34px; padding: 0 10px; border: 1px solid #dce3eb; border-radius: 4px; color: #293647; background: #fff; }
+  .search-actions { display: flex; gap: 8px; }
+  .search-actions button { height: 34px; padding: 0 15px; border: 1px solid var(--primary); border-radius: 4px; background: var(--primary); color: #fff; cursor: pointer; }
+  .search-actions button.secondary { border-color: #d7e0e9; background: #fff; color: #52647a; }
+  .catalog-hint { padding: 12px 18px 0; color: #7d8a9b; font-size: 11px; line-height: 1.8; }
+  .catalog-empty { padding: 42px 18px 50px; color: #8a98a8; font-size: 12px; text-align: center; }
+  .table-wrap { overflow-x: auto; padding: 12px 18px 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { height: 42px; padding: 0 10px; background: #eef2f7; color: #53657c; font-weight: 500; text-align: left; }
+  td { padding: 12px 10px; border-bottom: 1px solid #eef1f4; line-height: 1.6; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 20px; background: #e9f5f1; color: #277768; font-size: 11px; white-space: nowrap; }
+  .status-pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  @media (max-width: 900px) { .prototype-notice, .field-boundary { grid-template-columns: 1fr; gap: 8px; } .field-boundary p { grid-column: auto; margin-top: 0; } }
+  @media (max-width: 620px) { .catalog-heading { align-items: flex-start; flex-direction: column; } .catalog-search { align-items: stretch; flex-direction: column; } .catalog-search label { min-width: 0; } .search-actions { justify-content: flex-end; } }
+</style>
+<script>
+  const root = document.querySelector('[data-project-search]')
+  const empty = document.querySelector('[data-empty]')
+  const results = document.querySelector('[data-results]')
+  const rows = Array.from(document.querySelectorAll('tbody tr'))
+  root?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(root)
+    const name = String(data.get('name') || '').trim()
+    const location = String(data.get('location') || '').trim()
+    if ((!name && !location) || (name && [...name].length < 2) || (location && [...location].length < 2)) {
+      empty.textContent = '请输入至少 2 个字符的项目名称或所在地'; empty.hidden = false; if (results) results.hidden = true; return
+    }
+    let visible = 0
+    rows.forEach((row) => { const match = (!name || row.dataset.name?.includes(name)) && (!location || row.dataset.location?.includes(location)); row.hidden = !match; if (match) visible += 1 })
+    empty.textContent = visible ? '' : '没有匹配的示例记录'; empty.hidden = Boolean(visible); if (results) results.hidden = !visible
+  })
+  root?.addEventListener('reset', () => { rows.forEach(row => { row.hidden = false }); empty.textContent = '请输入项目名称或所在地开始查询'; empty.hidden = false; if (results) results.hidden = true })
+</script>
