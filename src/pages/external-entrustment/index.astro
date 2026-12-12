@@ -1,5 +1,111 @@
 ---
 import '../../shared/styles/tokens.css'
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>外部委托填写 · 今典</title></head><body><main class="intake-shell"><p class="eyebrow">EXTERNAL ENTRUSTMENT</p><h1>外部委托填写</h1><p>外部客户填写入口将在独立迁移阶段接入，保留 `/external/entrustment` 与 `/e/:shortCode` 路径。</p><div class="status">入口壳已建立 · 当前未接入真实业务写入</div></main></body></html>
-<style>body{margin:0;min-height:100vh;background:#eef2f5;color:#293647;font:14px 'Microsoft YaHei','PingFang SC',Arial,sans-serif}.intake-shell{width:min(760px,calc(100vw - 36px));margin:8vh auto;padding:36px;border:1px solid #dce4eb;border-radius:12px;background:#fff}.eyebrow{color:#6f8397;font-size:10px;letter-spacing:1.5px}h1{margin:10px 0;font-size:24px}.intake-shell p{color:#718094;line-height:1.8}.status{margin-top:24px;padding:12px 14px;border:1px solid #d6e4ef;background:#f4f8fb;color:#405e79;font-size:12px}</style>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>投标委托报备 · 今典</title>
+  </head>
+  <body>
+    <main class="intake-shell" data-entrustment-page>
+      <header class="intake-header">
+        <p class="eyebrow">EXTERNAL ENTRUSTMENT</p>
+        <h1>投标委托报备</h1>
+        <p class="intake-note">请通过工作人员提供的委托链接填写信息。联系信息仅用于本次投标委托联系。</p>
+      </header>
+      <section class="intake-card" data-state="loading" role="status">正在验证委托链接…</section>
+    </main>
+  </body>
+</html>
+<script>
+  // @ts-nocheck
+  import { ExternalEntrustmentError, formatExternalTime, getEntrustmentContext, readEntrustmentInvite, submitExternalEntrustment } from '../../services/externalEntrustment'
+  import { externalTemplateSections, tenderEntrustmentOptions } from '../../services/externalTemplate'
+
+  const root = document.querySelector('[data-entrustment-page]')
+  const controller = new AbortController()
+  const params = new URLSearchParams(location.search)
+  const demo = params.get('mode') === 'demo'
+  const invite = readEntrustmentInvite(location.pathname) || params.get('invite')
+  const preview = demo || invite === 'preview'
+  const state = { details: {}, qualifications: [{ name: '', level: '' }], costs: [{ scope: '', definition: '', amount: '' }] }
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
+  const options = (values, selected = '') => `<option value="">请选择</option>${values.map((value) => `<option value="${escapeHtml(value)}"${selected === value ? ' selected' : ''}>${escapeHtml(value)}</option>`).join('')}`
+  const input = (key, label, value = '', required = false, type = 'text') => `<label for="${key}" class="${required ? 'required-field' : ''}">${label}<input id="${key}" name="${key}" type="${type}" value="${escapeHtml(value)}" ${required ? 'required' : ''} maxlength="300" /></label>`
+  const select = (key, label, values, value = '') => `<label for="${key}">${label}<select id="${key}" name="${key}">${options(values, value)}</select></label>`
+  const fieldMarkup = (field) => {
+    const value = state.details[field.key] || ''
+    if (field.when === 'registrationFee' && state.details.registrationFeeRequired !== '是') return ''
+    if (field.when === 'bond' && !['投标保证金', '投标保函费'].includes(state.details.bondType || '')) return ''
+    if (field.options) return select(field.key, field.label, field.options, value)
+    return input(field.key, field.label, value, Boolean(field.required), field.kind === 'date' ? 'datetime-local' : 'text')
+  }
+  const repeatMarkup = (kind) => {
+    const rows = state[kind]
+    if (kind === 'qualifications') return `<fieldset><legend>承揽资质 <small>选填</small></legend>${rows.map((row, index) => `<div class="intake-repeat"><div class="intake-fields intake-qualification-fields">${select(`qualification-name-${index}`, '资质名称', tenderEntrustmentOptions.qualification, row.name)}${select(`qualification-level-${index}`, '资质等级', tenderEntrustmentOptions.level, row.level)}</div>${rows.length > 1 ? `<button type="button" class="text-button" data-remove="${kind}" data-index="${index}">删除资质</button>` : ''}</div>`).join('')}<button type="button" class="secondary-button" data-add="${kind}">添加承揽资质</button></fieldset>`
+    return `<fieldset><legend>工程造价（万元） <small>选填</small></legend>${rows.map((row, index) => `<div class="intake-repeat"><div class="intake-fields intake-cost-fields">${select(`cost-scope-${index}`, '工程范围', tenderEntrustmentOptions.scope, row.scope)}${select(`cost-definition-${index}`, '造价定义', tenderEntrustmentOptions.definition, row.definition)}${input(`cost-amount-${index}`, '造价金额', row.amount)}</div>${rows.length > 1 ? `<button type="button" class="text-button" data-remove="${kind}" data-index="${index}">删除造价</button>` : ''}</div>`).join('')}<button type="button" class="secondary-button" data-add="${kind}">添加工程造价</button></fieldset>`
+  }
+  const renderForm = (context) => {
+    root.innerHTML = `<header class="intake-header"><p class="eyebrow">EXTERNAL ENTRUSTMENT</p><h1>投标委托报备</h1><p class="intake-note">请完整填写可确认的信息，提交后请以页面回执为准。</p></header><form class="intake-card" data-intake-form><div class="intake-department"><span>接收部门</span><strong>${escapeHtml(context.departmentName)}</strong><small>链接有效至 ${escapeHtml(formatExternalTime(context.expiresAt))}</small></div>${externalTemplateSections.map((section) => `<fieldset><legend>${section.title}${section.id === 'tender' || section.id === 'charges' ? '<small>时间按北京时间填写</small>' : ''}</legend><div class="intake-fields">${section.id === 'customer' ? `${input('reporterName', '报备人姓名', '', true)}${input('reporterPhone', '报备人电话', '', true, 'tel')}` : ''}${section.id === 'project' ? `${input('declaredProjectName', '项目名称', '', true)}${input('projectLocation', '项目所在地')}${input('projectAmount', '项目标的额（万元）')}` : ''}${section.id === 'tender' ? `${input('registrationUrl', '报名网址或说明')}${input('registrationDeadline', '报名截止时间', '', false, 'datetime-local')}${input('openingDeadline', '开标时间', '', false, 'datetime-local')}` : ''}${section.id === 'owner' ? input('ownerUnitName', '业主单位名称') : ''}${section.fields.map(fieldMarkup).join('')}</div></fieldset>`).join('')}${repeatMarkup('qualifications')}${repeatMarkup('costs')}<p class="intake-alert" data-error hidden role="alert"></p><div class="intake-actions"><button class="primary-button intake-submit" type="submit">提交委托</button><p class="intake-note">联系信息仅用于本次投标委托联系。</p></div></form>`
+    root.querySelectorAll('input, select').forEach((element) => element.addEventListener('input', syncState))
+    root.querySelectorAll('[data-add]').forEach((button) => button.addEventListener('click', () => { state[button.dataset.add].push(button.dataset.add === 'qualifications' ? { name: '', level: '' } : { scope: '', definition: '', amount: '' }); renderForm(context) }))
+    root.querySelectorAll('[data-remove]').forEach((button) => button.addEventListener('click', () => { state[button.dataset.remove].splice(Number(button.dataset.index), 1); renderForm(context) }))
+    root.querySelector('[data-intake-form]').addEventListener('submit', submit)
+  }
+  const syncState = () => {
+    root.querySelectorAll('[data-intake-form] input, [data-intake-form] select').forEach((element) => {
+      if (element.id.startsWith('qualification-name-')) state.qualifications[Number(element.id.split('-').pop())].name = element.value
+      else if (element.id.startsWith('qualification-level-')) state.qualifications[Number(element.id.split('-').pop())].level = element.value
+      else if (element.id.startsWith('cost-scope-')) state.costs[Number(element.id.split('-').pop())].scope = element.value
+      else if (element.id.startsWith('cost-definition-')) state.costs[Number(element.id.split('-').pop())].definition = element.value
+      else if (element.id.startsWith('cost-amount-')) state.costs[Number(element.id.split('-').pop())].amount = element.value
+      else state.details[element.name] = element.value
+    })
+  }
+  const showError = (message) => { const error = root.querySelector('[data-error]'); error.textContent = message; error.hidden = false }
+  const submit = async (event) => {
+    event.preventDefault(); syncState()
+    const form = root.querySelector('[data-intake-form]')
+    if (!form.reportValidity()) return
+    const phone = (state.details.reporterPhone || '').replace(/[（）]/g, (char) => char === '（' ? '(' : ')')
+    if (!/^\+?[\d ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))) return showError('请输入有效的报备客户联系方式（7 至 15 位数字）。')
+    const money = /^\d{1,12}(?:\.\d{1,4})?$/
+    for (const value of [state.details.projectAmount, state.details.registrationFee, state.details.bondAmount, ...state.costs.map((row) => row.amount)]) if (value && !money.test(value)) return showError('金额须为非负数，最多 12 位整数和 4 位小数。')
+    const button = root.querySelector('.intake-submit'); button.disabled = true; button.textContent = '正在提交…'
+    try {
+      const fields = Object.fromEntries(Object.entries(state.details).filter(([key, value]) => !['reporterName', 'reporterPhone', 'ownerUnitName', 'declaredProjectName', 'projectLocation', 'projectAmount', 'registrationUrl', 'registrationDeadline', 'openingDeadline'].includes(key) && value))
+      const input = { reporterName: state.details.reporterName.trim(), reporterPhone: phone, projectInputMode: 'DECLARED_NEW', declaredProjectName: state.details.declaredProjectName.trim(), ...(state.details.ownerUnitName ? { ownerUnitName: state.details.ownerUnitName.trim() } : {}), ...(state.details.projectLocation ? { projectLocation: state.details.projectLocation.trim() } : {}), ...(state.details.projectAmount ? { projectAmount: state.details.projectAmount.trim() } : {}), ...(state.details.registrationUrl ? { registrationUrl: state.details.registrationUrl.trim() } : {}), ...(state.details.registrationDeadline ? { registrationDeadline: state.details.registrationDeadline } : {}), ...(state.details.openingDeadline ? { openingDeadline: state.details.openingDeadline } : {}), template: { fields, qualifications: state.qualifications.filter((row) => row.name || row.level), costEstimates: state.costs.filter((row) => row.scope || row.definition || row.amount) } }
+      const receipt = preview ? { receiptId: 'DEMO-ENTRUSTMENT-001', submittedAt: new Date().toISOString() } : await submitExternalEntrustment(invite, input, controller.signal)
+      root.innerHTML = `<section class="intake-card intake-receipt"><h2>委托已提交</h2><p>请保存回执编号。投标部门将在审核后与您联系。</p><dl><div><dt>回执编号</dt><dd>${escapeHtml(receipt.receiptId)}</dd></div><div><dt>提交时间</dt><dd>${escapeHtml(formatExternalTime(receipt.submittedAt))}</dd></div></dl></section>`
+    } catch (error) {
+      button.disabled = false; button.textContent = '提交委托'; showError(error instanceof ExternalEntrustmentError ? error.message : '服务暂不可用，请稍后重试。')
+    }
+  }
+  const load = async () => {
+    if (!invite && !preview) return root.querySelector('[data-state]').outerHTML = '<section class="intake-card" role="alert"><h2>委托链接不可用</h2><p>请联系发给您链接的工作人员，确认链接有效或获取新链接。</p></section>'
+    try {
+      const context = preview ? { departmentName: '投标部门（演示）', expiresAt: new Date(Date.now() + 86400000).toISOString() } : await getEntrustmentContext(invite, controller.signal)
+      renderForm(context)
+    } catch (error) {
+      root.querySelector('[data-state]').outerHTML = `<section class="intake-card" role="alert"><h2>暂时无法打开表单</h2><p>${escapeHtml(error instanceof ExternalEntrustmentError ? error.message : '服务暂不可用，请稍后重试。')}</p><button class="secondary-button" type="button" onclick="location.reload()">重试</button></section>`
+    }
+  }
+  load()
+</script>
+<style>
+  body { margin: 0; min-width: 320px; background: #eef2f5; color: #26394b; }
+  .intake-shell { width: calc(100% - clamp(32px, 7vw, 144px)); max-width: 1600px; margin: auto; padding: 34px 0; }
+  .intake-header { margin-bottom: 22px; } .eyebrow { color: #6f8397; font-size: 10px; letter-spacing: 1.5px; } h1 { margin: 8px 0; font-size: clamp(24px, 5vw, 32px); }
+  .intake-note, small { color: #596e80; line-height: 1.6; }
+  .intake-card { padding: clamp(16px, 4vw, 32px); border: 1px solid #dfe6ed; border-radius: 12px; background: #fff; box-shadow: 0 3px 16px rgb(35 55 73 / 5%); }
+  form.intake-card { background: #f5f7fa; } .intake-department { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 14px; border-radius: 8px; background: #eef3f7; } .intake-department small { margin-left: auto; }
+  fieldset { min-width: 0; margin: 26px 0; padding: 0; border: 0; } legend { width: 100%; padding: 0 0 10px; margin-bottom: 14px; border-bottom: 1px solid #dfe6ed; font-size: 16px; font-weight: 600; } legend small { margin-left: 10px; font-weight: 400; }
+  .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; } label { display: block; color: #3e5265; line-height: 1.5; } .required-field::before { content: '*'; margin-right: 4px; color: #c93f4c; }
+  input, select { width: 100%; min-height: 44px; box-sizing: border-box; margin-top: 6px; padding: 0 12px; border: 1px solid #d0dae4; border-radius: 7px; background: #fff; color: #26394b; font: inherit; } input:focus, select:focus { outline: 2px solid #8daac2; outline-offset: 2px; }
+  .intake-repeat { margin-bottom: 12px; padding: 12px; border: 1px solid #dfe6ed; border-radius: 8px; } .intake-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 16px; border-top: 1px solid #dfe6ed; } .intake-submit { min-width: 168px; font-weight: 600; }
+  button { min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font: inherit; } .primary-button { background: #405e79; color: #fff; } .secondary-button, .text-button { border-color: #b9c8d5; background: #fff; color: #405e79; } .text-button { min-height: 32px; margin-top: 8px; padding: 0 10px; color: #b34a54; }
+  .intake-alert { margin: 12px 0; color: #c13f4c; } .intake-receipt dl { padding: 14px; background: #eef3f7; } .intake-receipt dt { margin-top: 8px; color: #596e80; } .intake-receipt dd { margin: 4px 0; overflow-wrap: anywhere; }
+  @media (min-width: 1000px) { .intake-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 560px) { .intake-shell { padding: 24px 0; } .intake-fields { grid-template-columns: minmax(0, 1fr); } .intake-department small { width: 100%; margin-left: 0; } .intake-actions { align-items: stretch; } }
+</style>

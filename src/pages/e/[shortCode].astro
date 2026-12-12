@@ -1,6 +1,32 @@
 ---
-export function getStaticPaths() { return [{ params: { shortCode: 'preview' } }] }
+export function getStaticPaths() {
+  return [{ params: { shortCode: 'preview' } }]
+}
 const { shortCode } = Astro.params
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>外部委托填写 · 今典</title></head><body><main><p>短链接 <strong>{shortCode}</strong> 的填写页面将在外部委托迁移阶段接入。</p><a href="/external-entrustment/">返回外部委托入口</a></main></body></html>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2f5;color:#293647;font:14px 'Microsoft YaHei','PingFang SC',Arial,sans-serif}main{width:min(580px,calc(100vw - 36px));padding:28px;border:1px solid #dce4eb;border-radius:12px;background:#fff}p{color:#718094;line-height:1.8}a{color:#405e79;text-decoration:none}</style>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>投标委托报备 · 今典</title>
+  </head>
+  <body data-short-code={shortCode}>
+    <main class="intake-shell">
+      <p class="eyebrow">EXTERNAL ENTRUSTMENT</p>
+      <h1>投标委托报备</h1>
+      <p>正在打开委托填写入口…</p>
+    </main>
+  </body>
+</html>
+<script>
+  const target = new URL('/external-entrustment/', location.origin)
+  const search = new URLSearchParams(location.search)
+  search.set('invite', document.body.dataset.shortCode || '')
+  target.search = search.toString()
+  location.replace(target.toString())
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; background: #eef2f5; color: #26394b; font: 14px 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif; }
+  .intake-shell { width: min(760px, calc(100vw - 36px)); margin: 8vh auto; padding: 28px; border: 1px solid #dfe6ed; border-radius: 12px; background: #fff; } .eyebrow { color: #6f8397; font-size: 10px; letter-spacing: 1.5px; } h1 { margin: 8px 0; font-size: 28px; } p { color: #596e80; line-height: 1.6; }
+</style>
