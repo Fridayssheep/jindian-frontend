@@ -2,7 +2,7 @@
 
 JinDian 的 Astro + TypeScript 渐进式前端重构工程。
 
-当前阶段只建立新的多门户壳层和公共目录迁移基线。旧 Vue/Vite 工程 `../jindianPrototype` 保持不变，继续作为行为、接口和截图基线。
+当前阶段已建立新的多门户壳层，并迁移合作方公共目录的会话、受保护查询和 `mode=demo` 本地评审流。旧 Vue/Vite 工程 `../jindianPrototype` 保持不变，继续作为行为、接口和截图基线。
 
 ## 开发与验证
 
@@ -23,6 +23,8 @@ pnpm build
 - `/operations/`
 - `/public/`
 - `/public/projects/`
+- `/public/login/`（合作方 OIDC/PKCE 登录）
+- `/public/login.html`（兼容旧入口，跳转到 `/public/login/`）
 - `/external-entrustment/`
 - `/e/preview/`
 - `/login/`（Astro 登录页）
