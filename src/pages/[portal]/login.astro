@@ -1,0 +1,77 @@
+---
+import { portalKeys, portals, type PortalKey } from '../../portals/config'
+export function getStaticPaths() {
+  return portalKeys.filter((portal) => portal !== 'public').map((portal) => ({ params: { portal }, props: { portal } }))
+}
+const portal = Astro.props.portal as Exclude<PortalKey, 'public'>
+const config = portals[portal]
+const destination = `${config.homePath}#${config.menus[0]?.path || '/'}`
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="same-origin" />
+    <title>内部账号登录 · {config.title}</title>
+  </head>
+  <body style={`--primary:${config.primary}`} data-destination={destination}>
+    <main class="internal-login-page">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-heading"><div class="login-mark" aria-hidden="true">JD</div><h1 id="login-title">{config.title}</h1></div>
+        <form class="login-form" data-login-form>
+          <label for="internal-username">内部账号</label>
+          <input id="internal-username" name="username" autocomplete="username" inputmode="text" required />
+          <label for="internal-password">密码</label>
+          <input id="internal-password" name="password" type="password" autocomplete="current-password" required />
+          <p class="login-status" data-status role="status" hidden></p>
+          <p class="login-error" data-error role="alert" hidden></p>
+          <button type="submit" data-submit>登录并进入{config.title}</button>
+        </form>
+        <nav class="department-entries" aria-label="其他门户登录">
+          <h2>其他门户登录</h2>
+          <a href="/bid/login/">投标部门</a><a href="/admin/login/">管理控制台</a><a href="/brand/login/">品牌门户</a><a href="/operations/login/">运营门户</a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>
+<script>
+  // @ts-nocheck
+  import { getInternalIdentity, InternalAuthError, loginInternalAccount } from '../../services/internalSession'
+  const form = document.querySelector('[data-login-form]')
+  const username = document.querySelector('#internal-username')
+  const password = document.querySelector('#internal-password')
+  const submit = document.querySelector('[data-submit]')
+  const status = document.querySelector('[data-status]')
+  const error = document.querySelector('[data-error]')
+  const destination = document.body.dataset.destination || '/';
+  const setMessage = (target, message) => { target.textContent = message; target.hidden = !message }
+  const enter = () => { password.value = ''; location.replace(destination) }
+  const checkSession = async () => {
+    setMessage(status, '正在检查当前会话…')
+    try { await getInternalIdentity(); enter() } catch (cause) {
+      if (!(cause instanceof InternalAuthError) || ![401, 403].includes(cause.status)) setMessage(error, cause instanceof InternalAuthError ? '无法验证内部会话，请检查认证服务后重试。' : cause instanceof Error ? cause.message : '无法验证内部会话，请重试。')
+    } finally { setMessage(status, '') }
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (submit.disabled) return
+    setMessage(error, '')
+    submit.disabled = true; submit.textContent = '正在连接…'
+    try { await loginInternalAccount(username.value.trim(), password.value); enter() }
+    catch (cause) { setMessage(error, cause instanceof InternalAuthError && cause.status >= 500 ? '内部认证服务暂不可用，请稍后重试。' : cause instanceof Error ? cause.message : '登录失败，请重试。'); submit.disabled = false; submit.textContent = '登录并进入门户' }
+  })
+  checkSession()
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 12% 12%, color-mix(in srgb, var(--primary), white 89%), transparent 36%), #f3f5f8; color: #293647; font: 14px 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif; }
+  .internal-login-page { display: grid; min-height: 100vh; padding: 28px 18px; place-items: center; }
+  .login-card { box-sizing: border-box; width: min(100%, 420px); padding: 36px; border: 1px solid #dce3eb; border-radius: 10px; background: #fff; box-shadow: 0 22px 60px rgb(39 60 86 / 9%); }
+  .login-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; } .login-mark { display: grid; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 8px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; place-items: center; } h1 { margin: 0; color: #1f2f43; font-size: 24px; font-weight: 650; }
+  .login-form { display: grid; gap: 8px; } .login-form label { margin-top: 8px; color: #34465a; font-weight: 600; } .login-form label:first-child { margin-top: 0; } .login-form input { width: 100%; height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid #cbd5e0; border-radius: 5px; color: #293647; } .login-form input:focus { border-color: var(--primary); outline: 2px solid color-mix(in srgb, var(--primary), transparent 84%); }
+  .login-form button { min-height: 44px; margin-top: 16px; border: 0; border-radius: 5px; background: var(--primary); color: #fff; cursor: pointer; font-weight: 600; } .login-form button:disabled { cursor: wait; opacity: .66; } .login-error, .login-status { margin: 4px 0 0; line-height: 1.5; } .login-error { color: #b33d3d; } .login-status { color: #58738f; }
+  .department-entries { display: grid; gap: 6px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e8edf2; } .department-entries h2 { margin: 0 0 4px; color: #596e80; font-size: 12px; } .department-entries a { color: var(--primary); font-size: 12px; }
+  @media (max-width: 520px) { .login-card { padding: 30px 24px; } }
+</style>
