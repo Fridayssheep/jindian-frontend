@@ -1,0 +1,12 @@
+.brand-task-finance-form {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  h2 { margin-top: 0; }
+  p { line-height: 1.7; color: var(--el-text-color-secondary); }
+  .el-select { width: 100%; }
+  .el-form-item__content { gap: 12px; }
+}
+
+.brand-task-finance-form__task-number { display: block; margin-top: 5px; color: var(--el-text-color-secondary); }

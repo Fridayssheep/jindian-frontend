@@ -1,0 +1,48 @@
+.detail-drawer {
+  display: flex;
+  flex-direction: column;
+
+  .el-drawer__header {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e4ebf3;
+    color: #2d4055;
+    font-weight: 650;
+  }
+
+  .el-drawer__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 0;
+    scrollbar-color: #c4cfdb transparent;
+    scrollbar-width: thin;
+  }
+
+  .el-drawer__body::-webkit-scrollbar { width: 6px; }
+  .el-drawer__body::-webkit-scrollbar-thumb { background: #c4cfdb; border-radius: 6px; }
+  .el-drawer__body::-webkit-scrollbar-track { background: transparent; }
+
+  .el-drawer__footer {
+    flex: 0 0 auto;
+    padding: 12px 24px;
+    border-top: 1px solid #e4ebf3;
+  }
+}
+
+.detail-drawer__content {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 20px 24px 28px;
+}
+
+@media (max-width: 700px) {
+  .detail-drawer {
+    .el-drawer__header { padding: 16px; }
+    .el-drawer__footer { padding: 10px 16px; }
+  }
+
+  .detail-drawer__content { padding: 16px; }
+}

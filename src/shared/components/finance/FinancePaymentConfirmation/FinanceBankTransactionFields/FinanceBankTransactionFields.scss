@@ -1,0 +1,83 @@
+@use '../../../../styles/form-validation' as validation;
+
+.finance-confirmation-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.finance-confirmation-wide { grid-column: 1 / -1; }
+.finance-confirmation-fields :deep(.el-input-number), .finance-confirmation-fields :deep(.el-select), .finance-confirmation-fields :deep(.el-date-editor) { width: 100%; }
+.finance-confirmation-account-label { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.finance-confirmation-account-label small { color: var(--el-text-color-secondary); font-weight: 400; }
+.finance-confirmation-account-snapshot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--el-border-color-lighter); border-radius: 5px; background: var(--el-fill-color-light); }
+.finance-confirmation-account-snapshot > div { display: grid; gap: 5px; min-width: 0; }
+.finance-confirmation-account-snapshot span { color: var(--el-text-color-secondary); font-size: 12px; }
+.finance-confirmation-account-snapshot strong { overflow-wrap: anywhere; color: var(--el-text-color-primary); font-size: 13px; }
+.finance-confirmation-empty { color: var(--el-text-color-secondary); font-size: 12px; }
+.finance-confirmation-account-issue { color: var(--el-color-danger); }
+.finance-confirmation-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: var(--el-border-radius-base);
+  background: var(--el-fill-color-light);
+}
+.finance-confirmation-evidence > :deep(.el-form-item) { grid-column: 1; margin-bottom: 0; }
+.finance-confirmation-evidence > :deep(.el-form-item.is-error) { margin-bottom: 16px; }
+.finance-confirmation-evidence-hint { display: block; margin-top: 6px; color: var(--el-text-color-secondary); line-height: 1.5; }
+.finance-confirmation-bank-details summary { cursor: pointer; padding: 10px 0; color: var(--el-text-color-secondary); font-size: 13px; }
+.finance-confirmation-bank-details > div { padding-top: 12px; }
+.finance-confirmation-upload-panel { display: contents; }
+.finance-confirmation-upload-trigger {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  height: auto;
+  padding: 5px 12px;
+  border-style: dashed;
+  border-color: var(--el-border-color);
+  color: var(--el-color-primary);
+  font-size: 13px;
+  line-height: 20px;
+}
+.finance-confirmation-upload-trigger:hover { border-color: var(--el-color-primary); }
+.finance-confirmation-upload-inline { grid-column: 2; grid-row: 1; align-self: start; margin-top: 22px; min-width: 0; }
+.finance-confirmation-upload-inline :deep(.el-form-item) { margin-bottom: 0; }
+.finance-confirmation-upload-panel > .finance-confirmation-upload-body { grid-column: 1 / -1; grid-row: 2; margin-top: 10px; }
+.finance-confirmation-upload-panel :deep(.finance-confirmation-upload) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px dashed var(--el-border-color);
+  border-radius: var(--el-border-radius-base);
+  background: var(--el-fill-color-blank);
+  box-sizing: border-box;
+}
+.finance-confirmation-upload-panel :deep(input[type='file']) {
+  box-sizing: border-box;
+  flex: 1 1 300px;
+  max-width: 440px;
+  padding-right: 8px;
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--el-border-radius-base);
+  background: var(--el-fill-color-blank);
+  color: var(--el-text-color-regular);
+  font: inherit;
+}
+.finance-confirmation-upload-panel :deep(input[type='file']::file-selector-button) {
+  margin-right: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-right: 1px solid var(--el-border-color-lighter);
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.finance-confirmation-upload-panel :deep(.el-form-item.is-error input[type='file']) { @include validation.file-input-error; }
+.finance-confirmation-fields :deep(.el-divider__text) { color: var(--el-color-primary); }
+@media (max-width: 640px) { .finance-confirmation-fields, .finance-confirmation-account-snapshot { grid-template-columns: 1fr; } }

@@ -1,0 +1,29 @@
+// 仅规范 Element Plus 业务按钮，不覆盖导航、登录壳和组件内建图标控件。
+.el-button:not(.is-link):not(.is-text):not(.is-circle):not(.action-button) {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.el-button:not(.action-button) + .el-button:not(.action-button) {
+  margin-left: 8px;
+}
+
+.el-button.action-button + .el-button.action-button {
+  margin-left: 0;
+}
+
+// 纯按钮组统一间距；含输入项的布局只清除按钮额外 margin，保留字段布局。
+.button-group.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.button-group.button-group > .el-button + .el-button,
+.button-layout.button-layout > .el-button + .el-button {
+  margin-left: 0;
+}

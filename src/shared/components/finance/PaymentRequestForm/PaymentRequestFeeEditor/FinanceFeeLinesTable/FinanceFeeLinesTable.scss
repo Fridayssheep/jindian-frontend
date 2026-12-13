@@ -1,0 +1,5 @@
+.finance-cell-validation { margin-bottom: 0; }
+.finance-cell-validation.is-error { padding-bottom: 4px; }
+.finance-cell-validation :deep(.el-form-item__error) { position: static; width: 100%; line-height: 1.5; }
+.finance-cell-validation :deep(.el-form-item__content) { justify-content: flex-end; }
+.finance-cell-validation :deep(.el-input), .finance-cell-validation :deep(.el-input-number) { width: 100%; }

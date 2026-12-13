@@ -1,0 +1,30 @@
+.business-context-selector {
+  min-width: 220px;
+  max-width: 360px;
+}
+
+.business-context-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+
+  small {
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+  }
+}
+
+:global(.portal-context) .business-context-selector {
+  flex: 0 1 260px;
+  min-width: 160px;
+  max-width: 360px;
+}
+
+@media (min-width: 821px) and (max-width: 1150px) {
+  :global(.portal-context) .business-context-selector { min-width: 140px; max-width: 200px; }
+}
+
+@media (max-width: 820px) {
+  :global(.portal-context) .business-context-selector { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%; }
+}

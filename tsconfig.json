@@ -1,8 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "allowJs": true,
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
-  }
+  },
+  "include": [".astro/types.d.ts", "src/**/*.astro", "src/env.d.ts"],
+  "exclude": ["dist", "node_modules"]
 }

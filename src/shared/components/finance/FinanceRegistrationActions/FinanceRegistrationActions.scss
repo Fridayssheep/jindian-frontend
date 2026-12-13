@@ -1,0 +1,5 @@
+.finance-registration-actions { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 8px 16px; padding: 14px 0; background: var(--el-bg-color, #fff); }
+.finance-registration-actions :deep(.finance-form-readiness) { flex: 1 1 420px; min-width: 0; }
+.finance-registration-actions__buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.finance-registration-actions__buttons :deep(.el-button + .el-button) { margin-left: 0; }
+@media (max-width: 760px) { .finance-registration-actions { align-items: stretch; flex-direction: column; } .finance-registration-actions__buttons { justify-content: flex-end; } }

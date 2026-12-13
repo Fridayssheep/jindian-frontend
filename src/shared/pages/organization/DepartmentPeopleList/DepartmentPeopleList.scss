@@ -1,0 +1,15 @@
+@use '../../../styles/directory-feedback' as feedback;
+@include feedback.directory-feedback;
+
+.people-list__title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.people-list__title h2 { margin: 0; font-size: 16px; }
+.people-list__title > span { color: #697586; font-size: 13px; }
+.people-list__stats { display: flex; gap: 28px; padding: 12px 0; border-block: 1px solid #eef1f5; color: #697586; font-size: 13px; }
+.people-list__stats b { color: #27364b; font-size: 18px; margin-left: 5px; }
+.people-list__accounts { list-style: none; padding: 0; margin: 0; }
+.people-list__accounts li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 0; }
+.el-pagination { justify-content: flex-end; }
+
+@media (max-width: 900px) {
+  .people-list__stats { flex-wrap: wrap; }
+}

@@ -1,0 +1,4 @@
+// Keep Element Plus table rows and outer frames while removing internal column rules.
+.el-table--border .el-table__cell {
+  border-right: none !important;
+}

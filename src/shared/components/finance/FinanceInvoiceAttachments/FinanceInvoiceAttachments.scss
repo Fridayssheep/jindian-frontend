@@ -1,0 +1,4 @@
+.finance-invoice-attachments { display: grid; gap: 12px; margin-bottom: 16px; }
+.finance-invoice-hint { margin: 0; color: var(--el-text-color-secondary); font-size: 13px; line-height: 1.7; }
+.finance-invoice-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--el-border-color-lighter); border-radius: 4px; }
+.finance-invoice-file span { min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,21 @@
+@use "../FinanceBankAccountFields/FinanceAccountLayout";
+
+.shared-income-form { min-width: 0; color: var(--el-text-color-primary); background: var(--el-bg-color, #fff); }
+.income-form-section { min-width: 0; padding: 16px 20px; margin-bottom: 16px; }
+.form-divider { padding: 10px 0; margin-bottom: 16px; border-bottom: 1px solid var(--el-color-primary-light-5); color: var(--el-color-primary); font-size: 14px; font-weight: 600; }
+.income-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.income-form-amounts { display: contents; }
+.income-form-amounts--first {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.income-form-grid :deep(.full-row), .income-form-grid :deep(.brand-form-wide) { grid-column: 1 / -1; }
+.income-form-grid :deep(.el-input), .income-form-grid :deep(.el-select), .income-form-grid :deep(.el-input-number) { width: 100%; }
+.income-form-related { min-width: 0; overflow-x: auto; }
+.income-form-hint { color: var(--el-text-color-secondary); font-size: 12px; }
+@media (max-width: 760px) {
+  .income-form-section { padding: 12px 0; }
+  .income-form-grid, .income-form-amounts--first { grid-template-columns: minmax(0, 1fr); }
+}

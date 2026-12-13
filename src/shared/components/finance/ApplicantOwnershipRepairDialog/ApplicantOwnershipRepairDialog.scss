@@ -1,0 +1,13 @@
+.applicant-ownership-repair {
+  display: grid;
+  gap: 16px;
+
+  &-record {
+    color: var(--el-text-color-secondary);
+    font-size: 14px;
+  }
+
+  .el-select {
+    width: 100%;
+  }
+}

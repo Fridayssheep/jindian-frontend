@@ -1,0 +1,9 @@
+.finance-payment-confirmation > .el-alert { margin-bottom: 16px; }
+.finance-confirmation-bank-line { margin-bottom: 14px; border-color: var(--el-border-color-lighter); }
+.finance-confirmation-line-header, .finance-confirmation-line-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.finance-confirmation-line-header strong { color: var(--el-color-primary); }
+.finance-confirmation-line-footer { margin: 8px 0 16px; color: var(--el-text-color-regular); font-size: 13px; }
+.finance-confirmation-query-state { padding: 20px; border: 1px solid var(--el-border-color-lighter); border-radius: 6px; background: var(--el-fill-color-light); }
+.finance-confirmation-query-state p { color: var(--el-text-color-secondary); overflow-wrap: anywhere; }
+.finance-confirmation-issue { margin: 8px 0 0; color: var(--el-color-warning-dark-2); font-size: 13px; }
+@media (max-width: 640px) { .finance-confirmation-line-footer { align-items: flex-start; flex-direction: column; } }

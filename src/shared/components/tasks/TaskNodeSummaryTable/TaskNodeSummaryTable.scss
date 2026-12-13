@@ -1,0 +1,9 @@
+.task-node-summary-table {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.task-node-summary-table :deep(.el-table) {
+  width: 100%;
+}

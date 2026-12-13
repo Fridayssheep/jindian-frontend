@@ -1,0 +1,21 @@
+.account-manage-menu {
+  flex-shrink: 0;
+}
+
+.account-manage-menu__trigger {
+  white-space: nowrap;
+}
+
+.account-manage-menu__dropdown {
+  min-width: 124px;
+}
+
+.account-manage-menu__logout {
+  color: #b34b45;
+
+  &:hover,
+  &:focus {
+    color: #a53b33 !important;
+    background-color: #fff3f1 !important;
+  }
+}

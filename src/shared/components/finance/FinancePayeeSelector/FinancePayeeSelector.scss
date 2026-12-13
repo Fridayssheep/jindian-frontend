@@ -1,0 +1,41 @@
+.finance-payee-selector {
+  display: contents;
+}
+
+.finance-payee-selector__hint {
+  width: 100%;
+  margin: 6px 0 0;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.finance-payee-selector__error {
+  width: 100%;
+  margin: 6px 0 0;
+  color: var(--el-color-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.finance-payee-selector__create {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.finance-payee-selector__create-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+
+  .el-form-item { margin: 0 0 16px; }
+
+  .el-input {
+    width: min(260px, 100%);
+  }
+
+  &--account .el-input {
+    width: min(220px, 100%);
+  }
+}

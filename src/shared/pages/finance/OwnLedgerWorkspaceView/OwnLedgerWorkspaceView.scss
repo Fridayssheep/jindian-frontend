@@ -1,0 +1,16 @@
+.brand-finance-page{display:grid;gap:16px;min-width:0}.brand-finance-heading{display:flex;align-items:flex-start;justify-content:space-between}.brand-finance-heading h1{margin:0;color:#26374b;font-size:22px;font-weight:600}.brand-finance-heading p{margin:7px 0 0;color:#718094;font-size:12px;line-height:1.8}.brand-finance-breadcrumb{padding:2px 0 4px;color:#718094;font-size:12px}.brand-finance-error{margin-bottom:2px}
+.brand-finance-record-page{display:grid;gap:20px;background:#fff;border:1px solid #e2e7ee;border-radius:5px;padding:20px 22px}.brand-record-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid #e8edf4}.brand-record-header h1{margin:0;color:#34445a;font-size:18px;font-weight:600}.brand-record-header p{margin:7px 0 0;color:#718094;font-size:12px;word-break:break-all}.brand-record-section{display:grid;gap:12px;min-width:0}.brand-detail-fees{margin-top:14px}.brand-record-attachment{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;border:1px solid #e5eaf2;border-radius:4px}.brand-record-attachment>div:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}.brand-record-attachment strong{overflow:hidden;color:#3d4f63;font-size:13px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}.brand-record-attachment span,.brand-record-loading{color:#8794a4;font-size:12px}.brand-record-attachment>div:last-child{display:flex;flex-shrink:0;gap:6px 8px}.brand-record-upload{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#f7faff;border:1px dashed #b8cfe8;border-radius:4px;color:#53657c;font-size:12px}.brand-record-actions{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:12px 0 0;background:#fff;border-top:1px solid #e8edf4}.brand-review-reason{max-width:780px}
+.brand-bank-line-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;color:#52657a;font-size:13px}.brand-allocation-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(120px,1fr) auto;gap:12px;align-items:center;margin-bottom:10px}.brand-allocation-line .el-select,.brand-allocation-line .el-input-number{width:100%}
+
+@media(max-width:760px){.brand-finance-record-page{padding:16px 14px}.brand-record-header{align-items:flex-start}.brand-record-attachment{align-items:flex-start;flex-direction:column}.brand-record-upload{align-items:flex-start;flex-direction:column}.brand-record-actions{justify-content:flex-start}}
+@media(max-width:560px){.brand-bank-line-footer{align-items:flex-start;flex-direction:column}.brand-allocation-line{grid-template-columns:1fr}}
+
+.brand-finance-page .table-subtext {
+  margin-top: 3px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.brand-finance-page .finance-workspace-extra-filters .el-select {
+  width: 140px;
+}

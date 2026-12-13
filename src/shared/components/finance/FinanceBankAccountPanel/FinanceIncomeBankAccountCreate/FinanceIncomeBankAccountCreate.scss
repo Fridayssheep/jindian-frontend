@@ -1,0 +1,18 @@
+.receipt-account-create {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+
+.receipt-account-create__reason {
+  color: var(--el-text-color-regular);
+  font-size: var(--el-font-size-small);
+  line-height: 1.5;
+}
+
+.receipt-account-create__target {
+  margin-top: 0;
+  color: var(--el-text-color-secondary);
+}

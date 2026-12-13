@@ -1,0 +1,8 @@
+.finance-registration-attachments { display: grid; gap: 10px; min-width: 0; }
+.finance-registration-attachments.is-error { padding: 10px; border: 1px solid var(--el-color-danger); border-radius: var(--el-border-radius-base); }
+.attachment-error { margin: 0; color: var(--el-color-danger); font-size: var(--el-font-size-extra-small); }
+.attachment-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.attachment-row > span { overflow-wrap: anywhere; min-width: 0; }
+.attachment-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.attachment-hint { margin: 0; color: var(--el-text-color-secondary); font-size: 13px; }
+input { max-width: 100%; }

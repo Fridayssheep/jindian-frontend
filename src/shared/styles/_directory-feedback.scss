@@ -1,0 +1,73 @@
+// 部门资料的提示样式在组件作用域内复用，也覆盖挂载到 body 的弹窗内容。
+@mixin directory-feedback {
+  .el-alert {
+    --directory-note-background: #edf6ff;
+    --directory-note-border: #b9d9ff;
+    --directory-note-accent: #2868b2;
+    --directory-note-text: #1d4f91;
+    padding: 12px 14px;
+    border: 1px solid var(--directory-note-border);
+    border-left: 4px solid var(--directory-note-accent);
+    border-radius: 8px;
+    background: var(--directory-note-background);
+    color: var(--directory-note-text);
+    overflow-wrap: anywhere;
+
+    &--warning {
+      --directory-note-background: #fff7e6;
+      --directory-note-border: #f0d39a;
+      --directory-note-accent: #b26a00;
+      --directory-note-text: #875300;
+    }
+    &--error {
+      --directory-note-background: #fff0f0;
+      --directory-note-border: #f0bcbc;
+      --directory-note-accent: #c23f3f;
+      --directory-note-text: #a62c2c;
+    }
+    &--success {
+      --directory-note-background: #edf8f3;
+      --directory-note-border: #b6dfcd;
+      --directory-note-accent: #298876;
+      --directory-note-text: #216956;
+    }
+    :deep(.el-alert__icon) {
+      color: var(--directory-note-accent);
+      font-size: 18px;
+    }
+    :deep(.el-alert__content) { min-width: 0; }
+    :deep(.el-alert__title) {
+      color: var(--directory-note-text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+    :deep(.el-alert__description) {
+      color: var(--directory-note-text);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+  }
+
+  .account-scope-note {
+    padding: 12px 14px;
+    border: 1px solid #b9d9ff;
+    border-left: 4px solid #2868b2;
+    border-radius: 8px;
+    background: #edf6ff;
+  }
+
+  .sensitive-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #f0d39a;
+    border-left: 4px solid #b26a00;
+    border-radius: 6px;
+    background: #fff7e6;
+    color: #875300;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+}

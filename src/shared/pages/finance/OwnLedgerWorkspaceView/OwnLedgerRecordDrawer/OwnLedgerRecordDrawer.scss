@@ -1,0 +1,23 @@
+.brand-finance-record-drawer__content { display: grid; gap: 22px; }
+.brand-record-summary { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(130px, 1fr)); align-items: center; gap: 18px; padding: 16px 20px; border: 1px solid #dce7f4; border-radius: 7px; background: #f7faff; }
+.brand-record-summary > div { display: grid; justify-items: start; gap: 7px; min-width: 0; }
+.brand-record-summary span { color: #79899d; font-size: 12px; }
+.brand-record-summary strong { color: #314760; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.brand-record-summary__amount strong { color: #28476a; font-size: 26px; }
+.brand-record-return-reason { margin-top: -8px; }
+.brand-record-section { display: grid; gap: 12px; min-width: 0; }
+.brand-record-section__title { padding-bottom: 8px; border-bottom: 1px solid #b9d2ec; color: #2868b2; font-size: 14px; font-weight: 650; }
+.brand-record-section :deep(.el-descriptions__label) { width: 138px; color: #62738a; }
+.brand-detail-fees { margin-top: 2px; }
+.brand-record-attachment { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px; border: 1px solid #e5eaf2; border-radius: 4px; }
+.brand-record-attachment__info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.brand-record-attachment__info strong { overflow: hidden; color: #3d4f63; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.brand-record-attachment__info span { color: #8794a4; font-size: 12px; }
+.brand-record-attachment__actions,.brand-record-drawer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+
+@media(max-width: 700px) {
+  .brand-record-summary { grid-template-columns: 1fr 1fr; }
+  .brand-record-summary__amount { grid-column: 1 / -1; }
+  .brand-record-attachment { align-items: flex-start; flex-direction: column; }
+  .brand-record-drawer-actions { justify-content: flex-start; }
+}

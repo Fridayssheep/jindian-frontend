@@ -1,0 +1,12 @@
+@use 'sass:color';
+
+// 扩展既有主题变量；只生成主色阶，不改成功、警告和错误等语义色。
+@mixin primary($primary) {
+  --primary: #{$primary};
+  --el-color-primary: #{$primary};
+  --el-color-primary-rgb: #{color.channel($primary, 'red', $space: rgb)}, #{color.channel($primary, 'green', $space: rgb)}, #{color.channel($primary, 'blue', $space: rgb)};
+  @each $level in (3, 5, 7, 8, 9) {
+    --el-color-primary-light-#{$level}: #{color.mix(white, $primary, $level * 10%)};
+  }
+  --el-color-primary-dark-2: #{color.mix(black, $primary, 20%)};
+}

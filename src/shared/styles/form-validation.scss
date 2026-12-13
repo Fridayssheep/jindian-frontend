@@ -1,0 +1,8 @@
+// 原生文件控件不继承 Element Plus 的错误边框；由实际表单容器按错误字段接入。
+@mixin file-input-error {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--el-color-danger);
+  border-radius: var(--el-border-radius-base);
+}

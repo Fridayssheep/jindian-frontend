@@ -1,0 +1,39 @@
+.brand-finance-workspace{background:#fff;border:1px solid #e2e7ee;border-radius:5px;padding:18px}.brand-finance-no-actions{color:#a0a9b5}
+
+.finance-registration-workspace { min-width: 0; }
+.finance-registration-workspace--fit-actions { container-type: inline-size; }
+
+.finance-workspace-fitted-actions {
+  --finance-actions-cell-padding: var(--jd-list-cell-padding-x, 10px);
+  width: max-content;
+  max-width: min(calc(var(--finance-actions-max-width) - 2 * var(--finance-actions-cell-padding)), max(136px, 40cqw));
+}
+
+.finance-workspace-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; align-items: center; margin: 12px 0; }
+.finance-registration-workspace > .el-pagination { margin-top: 16px; }
+
+.finance-table-scroll-hint { margin: 0 0 8px; color: #627489; font-size: 12px; }
+
+.real-finance-table > .el-table__inner-wrapper > .el-table__body-wrapper > .el-scrollbar {
+  > .el-scrollbar__bar.is-horizontal { display: none; }
+}
+
+.real-finance-table.el-table--scrollable-x > .el-table__inner-wrapper > .el-table__body-wrapper > .el-scrollbar {
+  > .el-scrollbar__wrap > .el-scrollbar__view { padding-bottom: 14px; }
+
+  > .el-scrollbar__bar.is-horizontal {
+    display: block;
+    height: 8px;
+    background-color: #edf0f4;
+    --el-scrollbar-opacity: .65;
+    --el-scrollbar-hover-opacity: .85;
+  }
+}
+
+/* 状态徽标提高对比度，避免淡色小字在长列表中难以扫读。 */
+.real-finance-table .finance-status-tag { height: 22px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.real-finance-table .finance-status-tag.el-tag--warning { color: #94530a; background: #fff4e3; border-color: #f2d3a3; }
+.real-finance-table .finance-status-tag.el-tag--success { color: #177a46; background: #eefaf3; border-color: #b6e2c7; }
+.real-finance-table .finance-status-tag.el-tag--danger { color: #b02a24; background: #fdf0ef; border-color: #f2c3bf; }
+.real-finance-table .finance-status-tag.el-tag--primary { color: #1d5fa8; background: #edf5fe; border-color: #bcd8f5; }
+.real-finance-table .finance-status-tag.el-tag--info { color: #4d6278; background: #f1f5f9; border-color: #d8e2ec; }

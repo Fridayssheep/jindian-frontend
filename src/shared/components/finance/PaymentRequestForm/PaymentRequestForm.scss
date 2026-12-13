@@ -1,0 +1,12 @@
+@use "../FinanceBankAccountFields/FinanceAccountLayout";
+
+.shared-payment-form { min-width: 0; color: var(--el-text-color-primary); background: var(--el-bg-color, #fff); }
+.form-divider { padding: 10px 0; margin-bottom: 14px; border-bottom: 1px solid var(--el-color-primary-light-5); color: var(--el-color-primary); font-size: 14px; font-weight: 600; }
+.prototype-form-card { padding: 18px 20px; margin-bottom: 18px; }
+.payment-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.payment-form-grid :deep(.full-row) { grid-column: 1 / -1; }
+.payment-form-grid :deep(.el-input), .payment-form-grid :deep(.el-select), .payment-form-grid :deep(.el-date-editor), .payment-form-grid :deep(.el-input-number) { width: 100%; }
+.prototype-detail-title { margin: 20px 0 10px; color: var(--el-text-color-primary); font-size: 15px; font-weight: 600; }
+.prototype-add-expense { margin-top: 14px; }
+.prototype-total { padding: 14px 0; text-align: right; }
+@media (max-width: 760px) { .payment-form-grid { grid-template-columns: minmax(0, 1fr); } .prototype-form-card { padding: 12px 0; } }

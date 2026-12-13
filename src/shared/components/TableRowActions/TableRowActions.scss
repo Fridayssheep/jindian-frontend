@@ -1,0 +1,11 @@
+.table-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: 26px;
+}
+.table-row-actions--no-wrap { flex-wrap: nowrap; }
+.table-row-actions .el-button + .el-button { margin-left: 0; }
+.table-row-actions__extra { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.table-row-actions__extra:empty { display: none; }

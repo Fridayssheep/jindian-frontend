@@ -1,0 +1,29 @@
+@use '../../styles/department-primary' as department;
+
+// 行、详情卡片和附件使用相同的紧凑按钮；页面级按钮仍使用门户主色。
+.action-button.el-button {
+  @include department.primary(#2868b2);
+  --el-border-color: #dce3eb;
+  --el-text-color-regular: #4b5b6e;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: 26px;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.action-button.el-button.action-button--icon {
+  width: 26px;
+  padding: 0;
+}
+
+.action-button.el-button:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
+}

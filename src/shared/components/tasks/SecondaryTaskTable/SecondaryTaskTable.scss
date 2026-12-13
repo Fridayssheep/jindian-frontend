@@ -1,0 +1,5 @@
+.secondary-task-table { min-width: 0; max-width: 100%; overflow-x: auto; }
+.secondary-task-name, .secondary-task-code { display: block; overflow-wrap: anywhere; }
+.secondary-task-name { font-weight: 500; }
+.secondary-task-code, .secondary-task-description { margin: 5px 0 0; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.6; }
+.secondary-task-status-detail { margin-top: 6px; }

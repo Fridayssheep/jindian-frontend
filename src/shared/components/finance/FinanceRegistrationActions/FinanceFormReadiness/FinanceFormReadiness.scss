@@ -1,0 +1,13 @@
+.finance-form-readiness {
+  padding: 10px 14px;
+  border: 1px solid var(--el-color-warning-light-7, #f3d19e);
+  border-left: 3px solid var(--el-color-warning, #e6a23c);
+  border-radius: 4px;
+  background: var(--el-color-warning-light-9, #fdf6ec);
+  color: var(--el-text-color-regular, #606266);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.finance-form-readiness__title { margin: 0; color: var(--el-color-warning-dark-2, #b88230); font-size: 12px; font-weight: 600; }
+.finance-form-readiness__list { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 4px 0 0; padding-left: 18px; }
+.finance-form-readiness__list li { min-width: 0; }

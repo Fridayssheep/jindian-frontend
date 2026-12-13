@@ -1,0 +1,15 @@
+.portal-back-button {
+  flex: 0 0 auto;
+  margin-left: -8px;
+  padding: 0 8px;
+  color: #536b84;
+
+  &:hover {
+    color: var(--primary, #2868b2);
+    background: #f1f6fc;
+  }
+
+  :deep(.el-icon) {
+    font-size: 16px;
+  }
+}
