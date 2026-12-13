@@ -1,0 +1,59 @@
+---
+import { loginPortals, type LoginPortal } from '../../portals/auth/loginPortals'
+
+interface Props {
+  current?: LoginPortal['key'] | 'public'
+  standalone?: boolean
+}
+
+const { current, standalone } = Astro.props
+const visible = !current || (import.meta.env.DEV && ['127.0.0.1', 'localhost'].includes(Astro.url.hostname))
+const heading = current ? '其他部门登录' : '选择登录部门'
+const entries = loginPortals.filter(entry => entry.key !== current)
+
+function loginUrl(entry: LoginPortal): string {
+  if (!standalone) return `/${entry.key}/login/`
+  const url = new URL('/login.html', Astro.url.origin)
+  url.port = String(entry.port)
+  return url.href
+}
+---
+{visible && (
+  <nav class="department-entries" aria-label={heading}>
+    <h2>{heading}</h2>
+    {entries.map(entry => (
+      <a href={loginUrl(entry)} class={`department-entry department-entry--${entry.key}`}>
+        <span class="department-entry-mark" aria-hidden="true"></span>
+        <span class="department-entry-copy"><strong>{entry.name}</strong><small>{entry.description}</small></span>
+        <span aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .department-entries { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e5eaf0; }
+  .department-entries h2 { margin: 0 0 12px; color: #718094; font-size: 13px; font-weight: 500; }
+  .department-entry {
+    --department-color: #147d73;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #e2e7ee;
+    border-radius: 6px;
+    color: var(--department-color);
+    text-decoration: none;
+    transition: border-color .15s, background .15s;
+  }
+  .department-entry--brand { --department-color: #9b6417; }
+  .department-entry--bid { --department-color: #2868b2; }
+  .department-entry--admin { --department-color: #7654a4; }
+  .department-entry:hover { border-color: var(--department-color); background: #f8fafc; }
+  .department-entry:focus-visible { outline: 2px solid var(--department-color); outline-offset: 2px; }
+  .department-entry-mark { width: 8px; height: 28px; flex-shrink: 0; border-radius: 3px; background: var(--department-color); }
+  .department-entry-copy { display: grid; flex: 1; gap: 5px; }
+  .department-entry-copy strong { font-size: 14px; font-weight: 600; }
+  .department-entry-copy small { color: #718094; font-size: 11px; }
+</style>
