@@ -11,8 +11,30 @@
     "dev": "astro dev",
     "build": "astro check && vue-tsc --noEmit -p tsconfig.workspace.json && astro build",
     "check": "astro check && vue-tsc --noEmit -p tsconfig.workspace.json",
-    "preview": "astro preview",
-    "type-check": "vue-tsc --noEmit -p tsconfig.workspace.json"
+    "preview": "node scripts/preview.mjs",
+    "type-check": "vue-tsc --noEmit -p tsconfig.workspace.json",
+    "dev:all": "node scripts/portal.mjs dev all",
+    "build:portals": "node scripts/portal.mjs build all",
+    "build:operations": "node scripts/portal.mjs build operations",
+    "dev:operations": "node scripts/portal.mjs dev operations",
+    "preview:operations": "node scripts/preview.mjs --portal operations",
+    "build:admin": "node scripts/portal.mjs build admin",
+    "dev:admin": "node scripts/portal.mjs dev admin",
+    "preview:admin": "node scripts/preview.mjs --portal admin",
+    "build:brand": "node scripts/portal.mjs build brand",
+    "dev:brand": "node scripts/portal.mjs dev brand",
+    "preview:brand": "node scripts/preview.mjs --portal brand",
+    "build:bid": "node scripts/portal.mjs build bid",
+    "dev:bid": "node scripts/portal.mjs dev bid",
+    "preview:bid": "node scripts/preview.mjs --portal bid",
+    "build:public": "node scripts/portal.mjs build public",
+    "dev:public": "node scripts/portal.mjs dev public",
+    "preview:public": "node scripts/preview.mjs --portal public",
+    "build:external-entrustment": "node scripts/portal.mjs build external-entrustment",
+    "dev:external-entrustment": "node scripts/portal.mjs dev external-entrustment",
+    "preview:external-entrustment": "node scripts/preview.mjs --portal external-entrustment",
+    "build:bid:test-candidate": "VITE_BID_INTERNAL_API_ENABLED=true node scripts/portal.mjs build bid",
+    "test:operations": "playwright test --config config/playwright/operations.config.ts"
   },
   "dependencies": {
     "@astrojs/vue": "^5.0.0",
@@ -35,6 +57,7 @@
     "@types/node": "24.12.2",
     "@types/qrcode": "1.5.6",
     "sass": "^1.105.0",
-    "vue-tsc": "3.2.6"
+    "vue-tsc": "3.2.6",
+    "vite": "6.4.6"
   }
 }

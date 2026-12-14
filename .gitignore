@@ -8,3 +8,5 @@ logs/
 playwright-report/
 test-results/
 .DS_Store
+output/
+.playwright-cli/

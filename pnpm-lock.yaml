@@ -63,6 +63,9 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+      vite:
+        specifier: 6.4.6
+        version: 6.4.6(@types/node@24.12.2)(sass@1.109.0)(yaml@2.9.1)
       vue-tsc:
         specifier: 3.2.6
         version: 3.2.6(typescript@5.9.3)
