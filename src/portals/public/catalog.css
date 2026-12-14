@@ -1,0 +1,14 @@
+:where(.public-app) button {
+  height: 32px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: #4b5b6e;
+  background: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+:where(.public-app) button:not(:disabled):hover { border-color: #b9d6ee; color: var(--primary); background: #ecf5ff; }
+:where(.public-app) button.primary { border-color: var(--primary); color: #fff; background: var(--primary); }
+:where(.public-app) button.primary:not(:disabled):hover { border-color: #5790cf; color: #fff; background: #5790cf; }
+:where(.public-app) button:disabled { opacity: .55; }

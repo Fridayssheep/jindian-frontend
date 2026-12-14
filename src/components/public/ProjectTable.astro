@@ -1,0 +1,36 @@
+---
+import { publicColumns } from '../../portals/public/table'
+
+interface Props { kind: 'partner' | 'preview' | 'governance' }
+const { kind } = Astro.props
+const formats = {
+  partner: { label: '合作方项目查询结果', widths: [230, 145, 210, 160, 180] },
+  preview: { label: '已发布公共字段预览', widths: [220, 145, 205, 150, 155] },
+  governance: { label: '项目发布治理示例记录', widths: [205, 132, 185, 135, 118, 265] },
+}
+const { label, widths } = formats[kind]
+const minWidth = widths.reduce((sum, value) => sum + value, 0)
+const columns = kind === 'governance' ? [...publicColumns.slice(0, 4), '发布状态', '操作'] : publicColumns
+---
+<div class={`table-wrap ${kind}`} hidden>
+  <table aria-label={label} style={`min-width:${minWidth}px`}>
+    <colgroup>{widths.map(width => <col style={`width:${100 * width / minWidth}%`} />)}</colgroup>
+    <thead><tr>{columns.map(title => <th scope="col"><div class="cell">{title}</div></th>)}</tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<style>
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; color: #4b5b6e; background: #fff; font-size: 12px; line-height: 1.6; text-align: left; }
+  th, table :global(td) { padding: 13px 12px; border-bottom: 1px solid #ebeef5; overflow-wrap: anywhere; }
+  th { color: #909399; font-weight: 600; }
+  .partner table { font-size: 14px; line-height: 23px; }
+  .partner th, .partner :global(td) { padding-block: 8px; }
+  tbody :global(tr:nth-child(even)) { background: #fafafa; }
+  tbody :global(tr:hover) { background: #f5f7fa; }
+  @media (min-width: 720px) {
+    .governance th:last-child, .governance :global(td:last-child) { position: sticky; right: 0; background: #fff; }
+    .governance :global(tr:nth-child(even) td:last-child) { background: #fafafa; }
+    .governance :global(tr:hover td:last-child) { background: #f5f7fa; }
+  }
+</style>

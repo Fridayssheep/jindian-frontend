@@ -158,7 +158,13 @@ export async function completeLogin(): Promise<boolean> {
   return true
 }
 
-async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+interface PublicResponse<T> {
+  success: boolean
+  data: T
+  message?: string
+}
+
+async function api<T>(path: string, init: RequestInit = {}): Promise<PublicResponse<T>> {
   const token = accessToken()
   if (!token) throw new Error('请先登录合作方账号。')
 
@@ -175,19 +181,20 @@ async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     logout()
     throw new Error('合作方会话已失效，请重新登录。')
   }
-  if (!response.ok) {
-    const body = await response.json().catch(() => undefined) as { message?: string } | undefined
-    throw new Error(body?.message ?? `请求失败（${response.status}）。`)
+  const body = await response.json().catch(() => undefined) as PublicResponse<T> | undefined
+  if (!response.ok || body?.success !== true) {
+    const fallback = response.ok ? '请求响应无法读取，请重试。' : `请求失败（${response.status}）。`
+    throw new Error(typeof body?.message === 'string' && body.message ? body.message : fallback)
   }
-  return response.json() as Promise<T>
+  return body
 }
 
-export function getPartnerSession(): Promise<{ success: boolean; data: PartnerSession }> {
-  return api('/api/public/v1/session')
+export function getPartnerSession() {
+  return api<PartnerSession>('/api/public/v1/session')
 }
 
-export function searchProjects(name: string, location: string, signal?: AbortSignal): Promise<{ success: boolean; data: { items: PublicProject[] } }> {
-  return api('/api/public/v1/projects/search', {
+export function searchProjects(name: string, location: string, signal?: AbortSignal) {
+  return api<{ items: PublicProject[] }>('/api/public/v1/projects/search', {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },

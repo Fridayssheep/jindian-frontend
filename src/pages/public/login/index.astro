@@ -17,7 +17,6 @@ import DepartmentEntries from '../../../components/auth/DepartmentEntries.astro'
       <DepartmentEntries current="public" standalone={process.env.JINDIAN_PORTAL === 'public'} />
     </section>
   </main>
-</PartnerLayout>
 <script>
   import { clearPartnerSession, completeLogin, publicPath, startLogin } from '../../../services/public/partnerAuth'
 
@@ -50,6 +49,7 @@ import DepartmentEntries from '../../../components/auth/DepartmentEntries.astro'
     else ready()
   }).catch(ready)
 </script>
+</PartnerLayout>
 <style>
 .partner-login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; background: #f3f5f8; padding: 24px; }
 .login-card { width: min(538px, 100%); padding: 38px; font-size: 16px; background: #fff; border: 1px solid #dce4ed; border-radius: 8px; box-shadow: 0 10px 28px rgba(39, 61, 82, .08); }

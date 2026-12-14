@@ -1,0 +1,37 @@
+---
+import SearchPanel from './SearchPanel.astro'
+import ProjectTable from './ProjectTable.astro'
+---
+<section class="partner-catalog-page" aria-labelledby="partner-catalog-title">
+  <header class="partner-catalog-heading">
+    <div>
+      <p class="partner-catalog-kicker">PARTNER PROJECT DIRECTORY</p>
+      <h1 id="partner-catalog-title">项目公共目录</h1>
+      <p class="partner-catalog-subtitle">仅显示当前合作方被授权的已发布项目字段。</p>
+    </div>
+    <span class="partner-catalog-boundary">受保护只读查询</span>
+  </header>
+  <section class="partner-search-panel" aria-label="项目查询">
+    <SearchPanel label="合作方项目筛选" />
+    <p class="partner-search-help">至少填写一个条件；不提供无条件浏览、详情、导出和总数。</p>
+  </section>
+  <p class="partner-catalog-error" role="alert" hidden></p>
+  <p class="partner-catalog-status" role="status" hidden>正在查询授权范围内的项目…</p>
+  <div class="partner-catalog-empty" role="status">请输入项目名称或所在地开始查询。</div>
+  <ProjectTable kind="partner" />
+  <p class="partner-catalog-note">结果来自受保护的 P3 只读接口；页面不保存密码、动态验证码或业务数据。</p>
+</section>
+<style>
+.partner-catalog-page { max-width: 1180px; margin: 0 auto; color: #293647; }
+.partner-catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.partner-catalog-kicker { margin: 0 0 6px; color: #8493a4; font-size: 10px; letter-spacing: 1.5px; }
+.partner-catalog-heading h1 { margin: 0; color: #1f344b; font-size: 26px; font-weight: 600; }
+.partner-catalog-subtitle { margin: 8px 0 0; color: #788697; line-height: 1.6; }
+.partner-catalog-boundary { border: 1px solid #b9d6ee; border-radius: 4px; padding: 7px 11px; color: #2868b2; background: #f5faff; font-size: 12px; white-space: nowrap; }
+.partner-search-help, .partner-catalog-note { margin: 12px 0 0; color: #788697; font-size: 12px; line-height: 1.6; }
+.partner-catalog-error { margin: 18px 0; color: #b33d3d; }
+.partner-catalog-status, .partner-catalog-empty { margin: 28px 0; color: #64758a; text-align: center; }
+@media (max-width: 720px) {
+  .partner-catalog-heading { align-items: flex-start; flex-direction: column; }
+}
+</style>

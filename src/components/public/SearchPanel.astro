@@ -1,0 +1,53 @@
+---
+interface Props { label: string }
+const filters = [{key: 'name', label: '项目名称'}, {key: 'location', label: '所在地'}]
+---
+<section class="list-search-panel" aria-label={Astro.props.label}>
+  <form class="list-search-row" aria-busy="false" autocomplete="off">
+    {filters.map(({ key, label }) => (
+      <div class="list-search-field">
+        <label for={`project-${key}`}>{label}</label>
+        <input id={`project-${key}`} type="text" name={key} maxlength="80" placeholder="至少输入 2 个字符" />
+        <button type="button" class="clear-input" aria-label={`清空${label}输入`} data-clear-input={key}>×</button>
+      </div>
+    ))}
+    <div class="list-search-actions">
+      <button type="submit" class="primary">查询</button>
+      <button type="reset">重置</button>
+    </div>
+  </form>
+  <div class="list-search-applied" aria-label="已生效的筛选条件" hidden>
+    <span>已生效</span>
+    {filters.map(({ key, label }) => (
+      <span class="filter-chip" data-filter={key} hidden>
+        <span>{label}：<span data-value></span></span>
+        <button type="button" aria-label={`清除${label}`}>×</button>
+      </span>
+    ))}
+    <button type="button" data-reset>清除全部</button>
+  </div>
+</section>
+<style>
+  .list-search-panel { margin: 0 0 16px; padding: 13px 16px; background: #fff; border: 1px solid #e4e7ed; border-radius: 8px; }
+  .list-search-row, .list-search-applied, .list-search-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .list-search-row { align-items: flex-start; column-gap: 12px; }
+  .list-search-field { position: relative; flex: 1 1 132px; max-width: 240px; min-width: 0; }
+  .list-search-field label { display: block; margin-bottom: 5px; color: #909399; font-size: 13px; line-height: 19px; }
+  input { width: 100%; height: 32px; padding: 0 28px 0 10px; color: #4b5b6e; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+  input::placeholder { color: #a8abb2; }
+  input:hover { border-color: #c0c4cc; }
+  input:focus { outline: none; border-color: var(--primary); }
+  input:placeholder-shown + .clear-input { display: none; }
+  .clear-input { position: absolute; bottom: 3px; right: 4px; width: 26px; height: 26px; padding: 0; border: 0; color: #909399; background: transparent; opacity: 0; }
+  .list-search-field:hover .clear-input, .list-search-field:focus-within .clear-input { opacity: 1; }
+  .list-search-actions { margin-top: 24px; }
+  .list-search-applied { align-items: center; margin-top: 11px; padding-top: 10px; border-top: 1px solid #ebeef5; color: #909399; font-size: 12px; }
+  .filter-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 9px; border: 1px solid #c8c9cc; border-radius: 4px; overflow-wrap: anywhere; }
+  .list-search-applied button { height: 26px; padding: 0 12px; font-size: 13px; }
+  .filter-chip button { flex: none; width: 26px; padding: 0; }
+  @media (max-width: 560px) {
+    .list-search-field { max-width: 100%; }
+    .list-search-actions { margin-top: 4px; }
+  }
+  @media (pointer: coarse) { .clear-input { opacity: 1; } }
+</style>
