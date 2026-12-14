@@ -1,0 +1,18 @@
+---
+import '../../portals/public/base.css'
+
+interface Props { title: string }
+const base = process.env.JINDIAN_PORTAL === 'public' ? '/' : '/public/'
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="data:," />
+    <title>{Astro.props.title}</title>
+  </head>
+  <body data-public-base={base}><slot /></body>
+</html>

@@ -1,92 +1,70 @@
 ---
-import '../../../shared/styles/tokens.css'
+import PartnerLayout from '../../../components/public/PartnerLayout.astro'
+import { requireMfa } from '../../../services/public/partnerAuth'
+import DepartmentEntries from '../../../components/auth/DepartmentEntries.astro'
 ---
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="color-scheme" content="light" />
-    <title>合作方登录 · 项目公共目录</title>
-  </head>
-  <body>
-    <main class="partner-login-page">
-      <section class="login-card" aria-labelledby="partner-login-title">
-        <div class="login-mark" aria-hidden="true">JD</div>
-        <p class="login-eyebrow">受控合作方入口</p>
-        <h1 id="partner-login-title">项目公共目录</h1>
-        <p class="login-description">
-          使用合作方账号登录。登录过程将在 JinDian Keycloak 中完成<span data-mfa-copy>，并按要求验证动态验证码</span>。
-        </p>
-        <p class="login-status" data-login-status role="status">正在检查登录状态…</p>
-        <p class="login-error" data-login-error role="alert" hidden></p>
-        <button type="button" data-login-button disabled>正在检查…</button>
-        <p class="login-boundary">本页面不会保存密码或动态验证码。访问令牌仅保存在当前浏览器会话中。</p>
-        <nav class="portal-links" aria-label="其他入口">
-          <a href="/public/">公共目录首页</a>
-          <a href="/login/">内部登录入口</a>
-        </nav>
-      </section>
-    </main>
-  </body>
-</html>
-<style>
-  body { min-height: 100vh; margin: 0; background: #f3f5f8; color: #293647; font: 14px 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif; }
-  .partner-login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-  .login-card { width: min(460px, 100%); padding: 38px; border: 1px solid #dce4ed; border-radius: 8px; background: #fff; box-shadow: 0 10px 28px rgba(39, 61, 82, .08); }
-  .login-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 8px; background: #2868b2; color: #fff; font-weight: 700; }
-  .login-eyebrow { margin: 28px 0 8px; color: #58738f; font-size: 12px; }
-  h1 { margin: 0; color: #1f344b; font-size: 28px; font-weight: 600; }
-  .login-description, .login-boundary { color: #64758a; line-height: 1.7; }
-  .login-description { margin: 12px 0 26px; }
-  .login-status, .login-error { line-height: 1.5; }
-  .login-status { color: #58738f; }
-  .login-error { color: #b33d3d; }
-  button { width: 100%; min-height: 44px; border: 0; border-radius: 5px; background: #2868b2; color: #fff; cursor: pointer; font-weight: 600; }
-  button:disabled { cursor: wait; opacity: .66; }
-  .login-boundary { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #e8edf2; font-size: 12px; }
-  .portal-links { display: flex; gap: 16px; margin-top: 18px; font-size: 12px; }
-  .portal-links a { color: #2868b2; }
-</style>
+<PartnerLayout title="合作方登录 · 项目公共目录">
+  <main class="partner-login-page">
+    <section class="login-card" aria-labelledby="partner-login-title">
+      <div class="login-mark" aria-hidden="true">JD</div>
+      <p class="login-eyebrow">受控合作方入口</p>
+      <h1 id="partner-login-title">项目公共目录</h1>
+      <p class="login-description">使用合作方账号登录。登录过程将在 JinDian Keycloak 中完成{requireMfa ? '，并按要求验证动态验证码' : ''}。</p>
+      <p class="login-status" role="status">正在检查登录状态…</p>
+      <p class="login-error" role="alert" hidden></p>
+      <button type="button" disabled>正在检查…</button>
+      <p class="login-boundary">本页面不会保存密码{requireMfa ? '或动态验证码' : ''}。访问令牌仅保存在当前浏览器会话中。</p>
+      <DepartmentEntries current="public" standalone={process.env.JINDIAN_PORTAL === 'public'} />
+    </section>
+  </main>
+</PartnerLayout>
 <script>
-  import { completeLogin, requireMfa, startLogin } from '../../../services/public/partnerAuth'
+  import { clearPartnerSession, completeLogin, publicPath, startLogin } from '../../../services/public/partnerAuth'
 
-  const status = document.querySelector<HTMLElement>('[data-login-status]')
-  const error = document.querySelector<HTMLElement>('[data-login-error]')
-  const button = document.querySelector<HTMLButtonElement>('[data-login-button]')
-  const mfaCopy = document.querySelector<HTMLElement>('[data-mfa-copy]')
+  const button = document.querySelector<HTMLButtonElement>('.login-card button')!
+  const status = document.querySelector<HTMLElement>('.login-status')!
+  const error = document.querySelector<HTMLElement>('.login-error')!
 
-  if (!requireMfa && mfaCopy) mfaCopy.textContent = ''
-
-  const showError = (message: string) => {
-    if (error) {
-      error.textContent = message
-      error.hidden = false
-    }
-    if (status) status.hidden = true
+  function ready(cause?: unknown) {
+    status.hidden = true
+    error.hidden = !cause
+    if (cause) error.textContent = cause instanceof Error ? cause.message : '登录失败，请重试。'
+    button.disabled = false
+    button.textContent = '使用合作方账号登录'
   }
 
-  const bootstrap = async () => {
+  button.addEventListener('click', async () => {
+    button.disabled = true
+    error.hidden = true
     try {
-      if (await completeLogin()) {
-        window.location.replace('/public/projects/')
-        return
-      }
-      if (status) status.hidden = true
-      if (button) {
-        button.disabled = false
-        button.textContent = '使用合作方账号登录'
-        button.addEventListener('click', () => void startLogin())
-      }
-    } catch (cause) {
-      showError(cause instanceof Error ? cause.message : '登录失败，请重试。')
-      if (button) {
-        button.disabled = false
-        button.textContent = '重新登录'
-        button.addEventListener('click', () => void startLogin())
-      }
+      await startLogin()
+    } catch {
+      clearPartnerSession()
+      ready(new Error('登录服务暂时无法连接，请检查网络后重试。'))
     }
-  }
+  })
+  window.addEventListener('pageshow', event => { if (event.persisted) ready() })
 
-  void bootstrap()
+  completeLogin().then(authenticated => {
+    if (authenticated) location.replace(publicPath('#/projects'))
+    else ready()
+  }).catch(ready)
 </script>
+<style>
+.partner-login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; background: #f3f5f8; padding: 24px; }
+.login-card { width: min(538px, 100%); padding: 38px; font-size: 16px; background: #fff; border: 1px solid #dce4ed; border-radius: 8px; box-shadow: 0 10px 28px rgba(39, 61, 82, .08); }
+.login-mark { display: grid; width: 44px; height: 44px; border-radius: 8px; background: #2868b2; color: #fff; font-weight: 700; place-items: center; }
+.login-eyebrow { margin: 28px 0 8px; color: #58738f; font-size: 12px; }
+h1 { margin: 0; color: #1f344b; font-size: 28px; }
+.login-description, .login-boundary { color: #64758a; line-height: 1.7; }
+.login-description { margin: 12px 0 26px; }
+button { width: 100%; min-height: 44px; font-size: 14px; border: 0; border-radius: 5px; background: #2868b2; color: #fff; cursor: pointer; font-weight: 600; }
+button:disabled { cursor: wait; opacity: .66; }
+.login-error { color: #b33d3d; line-height: 1.5; }
+.login-status { color: #58738f; }
+.login-boundary { margin: 24px 0 0; border-top: 1px solid #e8edf2; padding-top: 16px; font-size: 12px; }
+@media (max-width: 480px) {
+  .partner-login-page { padding: 16px; }
+  .login-card { padding: 28px 24px; }
+}
+</style>

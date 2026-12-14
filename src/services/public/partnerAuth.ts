@@ -1,8 +1,16 @@
-const issuer = import.meta.env.VITE_PUBLIC_OIDC_ISSUER ?? 'https://catalog-auth-test.zheyi.in:31627/realms/jindian-partners'
+const issuer = (import.meta.env.VITE_PUBLIC_OIDC_ISSUER ?? 'https://catalog-auth-test.zheyi.in:31627/realms/jindian-partners').replace(/\/$/, '')
 const clientId = import.meta.env.VITE_PUBLIC_OIDC_CLIENT_ID ?? 'jindian-partner-portal'
 export const requireMfa = import.meta.env.VITE_PUBLIC_REQUIRE_MFA !== 'false'
 const apiBase = (import.meta.env.VITE_PUBLIC_API_BASE_URL ?? (import.meta.env.DEV ? '' : 'https://catalog-api-test.zheyi.in:31627')).replace(/\/$/, '')
-const redirectUri = import.meta.env.VITE_PUBLIC_OIDC_REDIRECT_URI ?? `${window.location.origin}/public/login.html`
+
+// The same page is built for the standalone site and the /public/ workspace.
+export function publicPath(relative: string): string {
+  return `${document.body.dataset.publicBase}${relative}`
+}
+
+function redirectUri(): string {
+  return import.meta.env.VITE_PUBLIC_OIDC_REDIRECT_URI ?? `${location.origin}${publicPath('login.html')}`
+}
 
 const tokenKey = 'jindian.public.access_token'
 const verifierKey = 'jindian.public.pkce_verifier'
@@ -49,10 +57,9 @@ export function clearPartnerSession(): void {
   sessionStorage.removeItem(stateKey)
 }
 
-function redirectToLogin(): void {
-  if (window.location.pathname !== '/public/login.html' && window.location.pathname !== '/public/login/') {
-    window.location.replace('/public/login.html')
-  }
+export function logout(): void {
+  clearPartnerSession()
+  window.location.replace(publicPath('login.html'))
 }
 
 function loginFailureMessage(error: string | null, description?: string): string {
@@ -71,7 +78,7 @@ export async function startLogin(): Promise<void> {
   const url = new URL(`${issuer}/protocol/openid-connect/auth`)
   const params: Record<string, string> = {
     client_id: clientId,
-    redirect_uri: redirectUri,
+    redirect_uri: redirectUri(),
     response_type: 'code',
     scope: 'openid profile roles',
     state,
@@ -117,7 +124,7 @@ export async function completeLogin(): Promise<boolean> {
         grant_type: 'authorization_code',
         client_id: clientId,
         code,
-        redirect_uri: redirectUri,
+        redirect_uri: redirectUri(),
         code_verifier: verifier,
       }),
     })
@@ -127,13 +134,19 @@ export async function completeLogin(): Promise<boolean> {
   }
 
   if (!response.ok) {
-    const body = await response.json().catch(() => undefined) as { error_description?: string } | undefined
+    const body = await response.json().catch(() => undefined) as { error?: string; error_description?: string } | undefined
     clearPartnerSession()
-    throw new Error(loginFailureMessage(body?.error_description ? 'invalid_grant' : null, body?.error_description))
+    throw new Error(loginFailureMessage(body?.error ?? (body?.error_description ? 'invalid_grant' : null), body?.error_description))
   }
 
-  const body = await response.json().catch(() => null) as { access_token?: string } | null
-  if (!body?.access_token) {
+  let body: { access_token?: unknown } | null
+  try {
+    body = await response.json()
+  } catch {
+    clearPartnerSession()
+    throw new Error('登录响应无法读取，请重新登录。')
+  }
+  if (typeof body?.access_token !== 'string' || !body.access_token.trim()) {
     clearPartnerSession()
     throw new Error('登录响应缺少访问令牌。')
   }
@@ -159,8 +172,7 @@ async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   })
 
   if (response.status === 401) {
-    clearPartnerSession()
-    redirectToLogin()
+    logout()
     throw new Error('合作方会话已失效，请重新登录。')
   }
   if (!response.ok) {
@@ -174,9 +186,10 @@ export function getPartnerSession(): Promise<{ success: boolean; data: PartnerSe
   return api('/api/public/v1/session')
 }
 
-export function searchProjects(name: string, location: string): Promise<{ success: boolean; data: { items: PublicProject[] } }> {
+export function searchProjects(name: string, location: string, signal?: AbortSignal): Promise<{ success: boolean; data: { items: PublicProject[] } }> {
   return api('/api/public/v1/projects/search', {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       name: name || undefined,
