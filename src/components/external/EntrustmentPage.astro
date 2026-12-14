@@ -1,0 +1,50 @@
+---
+// 预渲染直接引用组件样式，确保门户主题始终覆盖组件库的基础变量。
+import 'element-plus/theme-chalk/base.css'
+import 'element-plus/theme-chalk/el-button.css'
+import 'element-plus/theme-chalk/el-input.css'
+import 'element-plus/theme-chalk/el-tag.css'
+import 'element-plus/theme-chalk/el-option.css'
+import 'element-plus/theme-chalk/el-option-group.css'
+import 'element-plus/theme-chalk/el-scrollbar.css'
+import 'element-plus/theme-chalk/el-popper.css'
+import 'element-plus/theme-chalk/el-select.css'
+import 'element-plus/theme-chalk/el-cascader.css'
+import 'element-plus/theme-chalk/el-cascader-panel.css'
+import 'element-plus/theme-chalk/el-checkbox.css'
+import 'element-plus/theme-chalk/el-radio.css'
+import 'element-plus/theme-chalk/el-date-picker.css'
+import 'element-plus/theme-chalk/el-date-picker-panel.css'
+import './EntrustmentPage.scss'
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>投标委托报备</title>
+  </head>
+  <body>
+    <main class="intake-shell">
+      <header class="intake-header"><h1>投标委托报备</h1></header>
+      <section id="loading" class="intake-card" role="status">正在验证委托链接…</section>
+      <section id="unavailable" class="intake-card" aria-labelledby="unavailable-heading" hidden>
+        <h2 id="unavailable-heading" tabindex="-1"></h2>
+        <p id="unavailable-message"></p>
+        <button id="retry" class="el-button el-button--primary" type="button">重试</button>
+      </section>
+      <div id="intake-form" hidden></div>
+      <section id="receipt" class="intake-card intake-receipt" aria-labelledby="receipt-heading" hidden>
+        <h2 id="receipt-heading" tabindex="-1">委托已提交</h2>
+        <p id="receipt-message">请保存回执编号。投标部门将在审核后与您联系。</p>
+        <dl>
+          <div><dt>回执编号</dt><dd id="receipt-id"></dd></div>
+          <div><dt>提交时间</dt><dd id="submitted-at"></dd></div>
+        </dl>
+      </section>
+    </main>
+    <script src="../../portals/external/start.ts"></script>
+  </body>
+</html>
