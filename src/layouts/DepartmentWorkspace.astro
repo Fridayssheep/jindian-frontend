@@ -1,0 +1,21 @@
+---
+import WorkspaceDocument from './WorkspaceDocument.astro'
+import '../shared/components/PortalShell/PortalShell.scss'
+
+interface Props {
+  portal: 'operations' | 'admin' | 'brand'
+  title: string
+}
+const { portal, title } = Astro.props
+---
+<WorkspaceDocument portal={portal} title={title}>
+  <div id="app" class:list={['portal-shell', { 'operations-live-shell': portal === 'operations', 'admin-shell': portal === 'admin' }]}>
+    <div id="portal-navigation" style="display:contents"></div>
+    <div class="portal-main">
+      <header id="portal-header" class="portal-topbar"></header>
+      <div id="portal-notice" style="display:contents"></div>
+      <main class="portal-workspace"><slot /></main>
+      <footer class="portal-footer">今典 · 业务协同</footer>
+    </div>
+  </div>
+</WorkspaceDocument>

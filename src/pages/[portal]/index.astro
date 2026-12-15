@@ -1,7 +1,7 @@
 ---
 import PortalLayout from '../../layouts/PortalLayout.astro'
 import { portalKeys, portals, type PortalKey } from '../../portals/config'
-export function getStaticPaths() { return portalKeys.map((portal) => ({ params: { portal }, props: { portal } })) }
+export function getStaticPaths() { return portalKeys.filter((key) => key !== 'public' && key !== 'operations').map((portal) => ({ params: { portal }, props: { portal } })) }
 const portal = Astro.props.portal as PortalKey
 const config = portals[portal]
 ---

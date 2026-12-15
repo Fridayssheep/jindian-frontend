@@ -1,0 +1,8 @@
+.operations-real-detail { display: grid; gap: 18px; min-width: 0; }
+.operations-real-detail h2, .operations-real-detail h3 { margin: 12px 0 0; }
+.operations-hint { color: #667886; font-size: 13px; margin: 0; }
+.operations-real-detail .el-select { max-width: 560px; }
+.operations-real-detail :deep(.el-table__empty-text) { width: 100%; line-height: 1.7; padding: 16px; }
+@media (max-width: 600px) {
+  .operations-overview :deep(.el-descriptions__cell) { display: block; }
+}

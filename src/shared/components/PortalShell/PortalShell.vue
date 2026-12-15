@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { redirectToLogin } from '../../bootstrap/loginUrl'
 import { computed, ref, watch } from 'vue'
 import type { DropdownInstance } from 'element-plus'
 import { UserFilled } from '@element-plus/icons-vue'
@@ -17,13 +18,13 @@ const logoutMutation = useMutation(logoutInternalAccount, {
   onSuccess: () => {
     window.dispatchEvent(new Event('jindian:internal-session-ended'))
     queryClient.clear()
-    window.location.replace('/login.html')
+    redirectToLogin()
   },
 })
 watch(sessionQuery.error, error => {
   if (error) {
     queryClient.clear()
-    window.location.replace('/login.html')
+    redirectToLogin()
   }
 })
 const sessionError = computed(() => logoutMutation.error.value instanceof Error ? logoutMutation.error.value.message : '')

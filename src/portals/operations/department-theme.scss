@@ -1,0 +1,3 @@
+@use '../../shared/styles/department-primary' as department;
+:root { @include department.primary(#147d73); --el-border-radius-base: 4px; }
+body { margin: 0; font: 14px 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif; }

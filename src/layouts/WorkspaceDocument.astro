@@ -1,0 +1,26 @@
+---
+import 'element-plus/dist/index.css'
+import '../shared/styles/element-plus-table.scss'
+import '../shared/styles/buttons.scss'
+
+interface Props {
+  portal: 'admin' | 'brand' | 'operations' | 'bid'
+  title: string
+}
+const { portal, title } = Astro.props
+const loginUrl = process.env.JINDIAN_PORTAL === portal ? '/login.html' : `/${portal}/login.html`
+---
+<!doctype html>
+<html lang="zh-CN" data-workspace={portal} data-login-url={loginUrl}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+  </head>
+  <body>
+    <noscript>请启用 JavaScript 后再使用{title}。</noscript>
+    <slot />
+  </body>
+</html>

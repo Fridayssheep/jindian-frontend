@@ -1,0 +1,10 @@
+---
+import DepartmentWorkspace from '../../layouts/DepartmentWorkspace.astro'
+import Workspace from '../../portals/operations/Workspace.vue'
+import '../../portals/operations/styles.scss'
+---
+<DepartmentWorkspace portal="operations" title="运营中心 · 监理业务">
+  <Workspace client:only="vue">
+    <p slot="fallback" role="status">正在核验运营账号…</p>
+  </Workspace>
+</DepartmentWorkspace>

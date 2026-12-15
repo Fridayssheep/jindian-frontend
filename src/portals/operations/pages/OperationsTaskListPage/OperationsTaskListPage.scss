@@ -1,0 +1,3 @@
+.operations-real-list { display: grid; gap: 20px; min-width: 0; }
+.el-pagination { margin-top: 20px; justify-content: flex-end; }
+.operations-real-list :deep(.el-table__empty-text) { width: 100%; line-height: 1.7; padding: 16px; }
