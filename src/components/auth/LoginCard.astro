@@ -1,0 +1,81 @@
+---
+import type { LoginPortal } from '../../portals/auth/loginPortals'
+
+interface Props {
+  title: string
+  department?: LoginPortal['key']
+}
+
+const { title, department } = Astro.props
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="data:," />
+    <title>{department ? `内部账号登录 · ${title}` : '登录 · 今典'}</title>
+  </head>
+  <body data-department={department}>
+    <main class="internal-login-page">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-heading">
+          <div class="login-mark" aria-hidden="true">JD</div>
+          <h1 id="login-title">{title}</h1>
+        </div>
+        <slot />
+      </section>
+    </main>
+  </body>
+</html>
+
+<style lang="scss">
+  @use '../../shared/styles/department-primary' as department;
+
+  body {
+    margin: 0;
+    font: 14px 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+    @include department.primary(#2868b2);
+  }
+  body[data-department='admin'] { @include department.primary(#7654a4); }
+  body[data-department='brand'] { @include department.primary(#9b6417); }
+  body[data-department='operations'] { @include department.primary(#147d73); }
+  .internal-login-page {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    padding: 28px 18px;
+    place-items: center;
+    background:
+      radial-gradient(ellipse at 12% 12%, rgba(var(--el-color-primary-rgb), 0.11), transparent 36%),
+      #f3f5f8;
+    color: #293647;
+  }
+  .login-card {
+    box-sizing: border-box;
+    width: min(100%, 420px);
+    padding: 36px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 22px 60px rgba(39, 60, 86, 0.09);
+  }
+  .login-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .login-mark {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    place-items: center;
+  }
+  h1 { margin: 0; color: #1f2f43; font-size: 24px; font-weight: 650; }
+  @media (max-width: 520px) { .login-card { padding: 30px 24px; } }
+</style>
