@@ -29,6 +29,12 @@ async function chooseLocation(page: Page, district = '西湖区') {
   await expect(input).toHaveValue('浙江省 / 杭州市 / ' + district)
 }
 
+async function fillContactAndProject(page: Page) {
+  await page.getByLabel('报备人姓名').fill('  合成客户  ')
+  await page.getByLabel('报备人电话').fill('（0571） 1234-5678')
+  await page.getByLabel('项目名称', { exact: true }).fill('合成项目')
+}
+
 async function fillRequiredTemplate(page: Page, district?: string) {
   await chooseLocation(page, district)
   await page.getByLabel('项目标的额（万元）').fill('100')
@@ -252,7 +258,7 @@ test('网络异常时保留可编辑表单，不自动重提交', async ({ page 
   expect(submissions).toBe(1)
 })
 
-for (const width of [360, 1024, 1920]) test(`客户在 ${width}px 宽度下能看到完整的招标字段`, async ({ page }) => {
+for (const [width, columnCount] of [[360, 1], [768, 2], [1024, 3], [1920, 4]] as const) test(`客户在 ${width}px 宽度下能看到完整的招标字段`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 })
   await page.route('**/api/public/tender/context', route => route.fulfill({ json: { departmentName: '测试投标部', expiresAt } }))
   await page.goto(entrance)
@@ -267,8 +273,10 @@ for (const width of [360, 1024, 1920]) test(`客户在 ${width}px 宽度下能�
   expect(shell?.width).toBeGreaterThan(width - 150)
   const contacts = page.getByRole('group', { name: '客户及联系人' }).locator('.intake-fields')
   const columns = await contacts.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
-  expect(columns).toBe(width === 360 ? 1 : width === 1024 ? 3 : 4)
+  expect(columns).toBe(columnCount)
   await expect(page.locator('form.intake-card')).toHaveCSS('background-color', 'rgb(245, 247, 250)')
+  await expect(page.locator('form.intake-card')).toHaveCSS('--el-color-danger', '#c15858')
+  await expect(page.getByRole('button', { name: '提交委托' })).toHaveCSS('font-weight', '600')
   const fieldStyles = await Promise.all(['project-name', 'project-location', 'businessCategory', 'registration-deadline'].map(id =>
     page.locator(`label[for="${id}"] :is(.el-input__wrapper, .el-select__wrapper)`).evaluate(wrapper => {
       const { backgroundColor, borderRadius, boxShadow, height } = getComputedStyle(wrapper)
@@ -310,4 +318,163 @@ test('失效邀请只显示安全空态，不访问登录或内部接口', async
   await expect(page.getByText('不应把内部信息透出')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '提交委托' })).toHaveCount(0)
   expect(requests).toEqual(['/api/public/tender/context'])
+})
+
+test('费用切换隐藏账户后，已隐藏的金额和银行信息不校验也不提交', async ({ page }) => {
+  const submissions: unknown[] = []
+  await page.route('**/api/public/tender/context', route => route.fulfill({ json: { departmentName: '投标部', expiresAt } }))
+  await page.route('**/api/public/tender/entrustments', route => {
+    submissions.push(route.request().postDataJSON())
+    return route.fulfill({ status: 201, json: { receiptId: 'SYNTHETIC-NO-BOND', submittedAt: expiresAt } })
+  })
+  await page.goto(entrance)
+  await fillContactAndProject(page)
+  const submit = page.getByRole('button', { name: '提交委托' })
+  await choose(page, '是否需要报名费', '是')
+  const registrationFee = page.getByLabel('报名费（元）')
+  await registrationFee.fill('-100')
+  await submit.click()
+  await expect(page.getByRole('alert')).toContainText('报名费（元）须为非负数')
+  await choose(page, '是否需要报名费', '否')
+  await expect(registrationFee).toHaveCount(0)
+  await choose(page, '保证金类型', '投标保函费')
+  const account = page.getByLabel('银行账号')
+  await account.fill('0000000000000000')
+  await page.getByLabel('保证金／保函费（元）').fill('1234567890123')
+  await submit.click()
+  await expect(page.getByRole('alert')).toContainText('保证金／保函费（元）须为非负数')
+  expect(submissions).toHaveLength(0)
+  await choose(page, '保证金类型', '免保证金')
+  await expect(account).toHaveCount(0)
+  await expect(page.getByLabel('保证金截止时间', { exact: true })).toBeEditable()
+  await submit.click()
+  await expect(page.getByText('SYNTHETIC-NO-BOND')).toBeVisible()
+  expect(submissions).toEqual([{
+    reporterName: '合成客户', reporterPhone: '(0571) 1234-5678',
+    projectInputMode: 'DECLARED_NEW', declaredProjectName: '合成项目',
+    template: { fields: { registrationFeeRequired: '否', bondType: '免保证金' }, qualifications: [], costEstimates: [] },
+  }])
+})
+
+test('增删资质和造价行时保留其余行，金额和联系电话错误可原地修正', async ({ page }) => {
+  const submissions: unknown[] = []
+  await page.route('**/api/public/tender/context', route => route.fulfill({ json: { departmentName: '投标部', expiresAt } }))
+  await page.route('**/api/public/tender/entrustments', route => {
+    submissions.push(route.request().postDataJSON())
+    return route.fulfill({ status: 201, json: { receiptId: 'SYNTHETIC-ROWS', submittedAt: expiresAt } })
+  })
+  await page.goto(entrance)
+  await fillContactAndProject(page)
+  await page.getByRole('button', { name: '添加承揽资质' }).click()
+  await choose(page, '资质名称2', '006-房建监理')
+  await choose(page, '资质等级2', '乙级')
+  await page.getByRole('button', { name: '删除资质' }).first().click()
+  await expect(page.getByRole('button', { name: '删除资质' })).toHaveCount(0)
+  await page.getByLabel('造价金额1').fill('20')
+  await page.getByRole('button', { name: '添加工程造价' }).click()
+  await choose(page, '工程范围2', '建设工程总投资')
+  await choose(page, '造价定义2', '投资估算')
+  await page.getByLabel('造价金额2').fill('10.00001')
+  await page.getByRole('button', { name: '删除造价' }).first().click()
+  await expect(page.getByLabel('造价金额1')).toHaveValue('10.00001')
+  const submit = page.getByRole('button', { name: '提交委托' })
+  await submit.click()
+  await expect(page.getByRole('alert')).toContainText('工程造价金额须为非负数')
+  await page.getByLabel('造价金额1').fill('10.0001')
+  await page.getByLabel('报备人电话').fill('123456')
+  await submit.click()
+  await expect(page.getByRole('alert')).toContainText('7 至 15 位数字')
+  expect(submissions).toHaveLength(0)
+  await page.getByLabel('报备人电话').fill('13800000001')
+  await submit.click()
+  await expect(page.getByText('SYNTHETIC-ROWS')).toBeVisible()
+  expect(submissions).toEqual([{
+    reporterName: '合成客户', reporterPhone: '13800000001',
+    projectInputMode: 'DECLARED_NEW', declaredProjectName: '合成项目',
+    template: {
+      fields: {}, qualifications: [{ name: '006-房建监理', level: '乙级' }],
+      costEstimates: [{ scope: '建设工程总投资', definition: '投资估算', amount: '10.0001' }],
+    },
+  }])
+})
+
+test('独立入口缺少邀请时不访问接口，邀请上下文异常时允许重试', async ({ page }) => {
+  const codes: string[] = []
+  await page.route('**/api/**', route => {
+    expect(new URL(route.request().url()).pathname).toBe('/api/public/tender/context')
+    codes.push(route.request().headers()['x-entrustment-invite'])
+    if (codes.length === 1) return route.fulfill({ status: 503, json: { message: '内部异常信息' } })
+    if (codes.length === 2) return route.fulfill({ json: { departmentName: '投标部', expiresAt: 'bad-time' } })
+    return route.fulfill({ json: { departmentName: '投标部', expiresAt } })
+  })
+  const direct = `${origin}/external/entrustment/`
+  await page.goto(direct)
+  await expect(page.getByRole('heading', { name: '委托链接不可用' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '重试' })).toHaveCount(0)
+  expect(codes).toEqual([])
+  await page.goto(`${direct}?invite=${token}`)
+  await expect(page.getByText('服务暂不可用，请稍后重试。')).toBeVisible()
+  await expect(page.getByText('内部异常信息')).toHaveCount(0)
+  await page.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByText('暂时无法读取服务响应，请重试。')).toBeVisible()
+  await expect(page.locator('form')).toHaveCount(0)
+  await page.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByLabel('报备人姓名')).toBeEditable()
+  expect(codes).toEqual([token, token, token])
+})
+
+test('演示回执明确标注且不联网，真实短码优先于演示参数', async ({ page }) => {
+  const requests: string[] = []
+  await page.route('**/api/**', route => {
+    const request = route.request()
+    const path = new URL(request.url()).pathname
+    expect(request.headers()['x-entrustment-invite']).toBe(token)
+    requests.push(path)
+    if (path.endsWith('/context')) return route.fulfill({ json: { departmentName: '投标部', expiresAt } })
+    return route.fulfill({ status: 201, json: { receiptId: 'SYNTHETIC-FORMAL', submittedAt: expiresAt } })
+  })
+  await page.goto(`${origin}/e/preview/`)
+  await expect(page.getByText('投标部门（演示）')).toBeVisible()
+  await fillContactAndProject(page)
+  await page.getByRole('button', { name: '提交委托' }).click()
+  await expect(page.getByText('这是演示回执，填写内容未提交给投标部门。')).toBeVisible()
+  expect(requests).toEqual([])
+  await page.goto(`${entrance}?mode=demo&invite=preview`)
+  await expect(page.getByText('投标部', { exact: true })).toBeVisible()
+  await fillContactAndProject(page)
+  await page.getByRole('button', { name: '提交委托' }).click()
+  await expect(page.getByText('SYNTHETIC-FORMAL')).toBeVisible()
+  await expect(page.locator('form')).toHaveCount(0)
+  expect(requests).toEqual(['/api/public/tender/context', '/api/public/tender/entrustments'])
+})
+
+test('超长、限流与异常回执保留表单，邀请失效后关闭表单', async ({ page }) => {
+  const attempts = [
+    [413, '超过大小限制'],
+    [429, '操作过于频繁'],
+    [503, '暂时无法确认提交结果'],
+    [201, '暂时无法确认提交结果'],
+  ] as const
+  let submitted = 0
+  await page.route('**/api/public/tender/context', route => route.fulfill({ json: { departmentName: '投标部', expiresAt } }))
+  await page.route('**/api/public/tender/entrustments', route => {
+    const status = attempts[submitted++]?.[0] ?? 410
+    return route.fulfill({ status, json: { receiptId: '无效回执', message: '内部异常信息' } })
+  })
+  await page.goto(entrance)
+  await fillContactAndProject(page)
+  const submit = page.getByRole('button', { name: '提交委托' })
+  for (const [index, [, message]] of attempts.entries()) {
+    await submit.click()
+    await expect(submit).toBeEnabled()
+    await expect(page.getByRole('alert')).toContainText(message)
+    await expect(page.getByLabel('项目名称', { exact: true })).toHaveValue('合成项目')
+    await expect(page.getByText('无效回执')).toHaveCount(0)
+    expect(submitted).toBe(index + 1)
+  }
+  await submit.click()
+  await expect(page.getByRole('heading', { name: '委托链接不可用' })).toBeVisible()
+  await expect(page.getByText('内部异常信息')).toHaveCount(0)
+  await expect(page.locator('form')).toHaveCount(0)
+  expect(submitted).toBe(attempts.length + 1)
 })
