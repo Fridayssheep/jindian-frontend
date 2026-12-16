@@ -1,0 +1,17 @@
+.admin-configuration { display: grid; gap: 16px; min-width: 0; }
+.admin-configuration .dictionary-content { min-width: 0; overflow: hidden; }
+.admin-configuration .dictionary-heading { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; }
+.admin-configuration .dictionary-heading h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.admin-configuration .dictionary-tabs { padding: 0 20px; }
+.admin-configuration .dictionary-tabs .el-tabs__header { margin-bottom: 0; }
+.admin-configuration .audit-list { padding: 0 20px; }
+.admin-configuration .audit-list article { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.admin-configuration .audit-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.admin-configuration .audit-head time { color: var(--muted); }
+.dictionary-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 16px 20px; }
+.dictionary-facts dt { color: var(--muted); }
+.dictionary-facts dd { margin: 0; overflow-wrap: anywhere; }
+.admin-configuration details, .admin-dialog details { margin-top: 12px; }
+.admin-configuration summary, .admin-dialog summary { color: var(--el-color-primary); cursor: pointer; }
+.reference-entry { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.reference-entry > div { display: flex; justify-content: space-between; gap: 12px; }

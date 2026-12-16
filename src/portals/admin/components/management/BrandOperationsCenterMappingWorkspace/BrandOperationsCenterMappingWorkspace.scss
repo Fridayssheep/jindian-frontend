@@ -1,0 +1,12 @@
+.mapping-workspace { min-width: 0; }
+.mapping-workspace > .admin-toolbar { padding: 16px 20px; }
+.mapping-form { margin: 0 0 24px; }
+.mapping-form .el-select { width: 100%; }
+.mapping-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.mapping-preview { min-width: 0; }
+.mapping-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mapping-preview-heading h3 { margin: 0; font-size: 16px; }
+.mapping-preview-heading span { color: var(--muted); }
+.mapping-preview .el-alert, .mapping-preview .el-pagination { margin: 16px 0; }
+.mapping-issue { display: block; color: var(--el-color-primary); cursor: help; margin-top: 4px; }
+.mapping-task-case { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }

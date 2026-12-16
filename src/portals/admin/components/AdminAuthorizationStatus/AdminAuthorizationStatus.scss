@@ -1,0 +1,16 @@
+.admin-authorization, .admin-authorization-desktop { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.admin-authorization { padding-right: 14px; border-right: 1px solid var(--line); }
+.admin-authorization-label { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--el-text-color-regular); }
+.is-error { color: var(--el-color-danger); }
+.admin-authorization .admin-authorization-mobile { display: none; }
+.admin-authorization-details { display: grid; gap: 12px; overflow-wrap: anywhere; font-size: 12px; }
+.admin-authorization-details p { margin: 0; line-height: 1.7; }
+@media (max-width: 1150px) {
+  .admin-authorization-desktop .el-tag { display: none; }
+  .admin-authorization-label { max-width: 170px; }
+}
+@media (max-width: 820px) {
+  .admin-authorization { padding-right: 6px; }
+  .admin-authorization-desktop { display: none; }
+  .admin-authorization .admin-authorization-mobile { display: inline-flex; }
+}

@@ -1,0 +1,15 @@
+.project-refresh-panel {
+  h3 { margin-top: 0; }
+  .refresh-intro, .refresh-scope { margin-bottom: 12px; }
+  .refresh-case { margin-left: 16px; }
+  .refresh-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 18px; margin: 20px 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .refresh-verification { margin: 20px 0; }
+  .refresh-verification summary { color: var(--el-color-primary); cursor: pointer; }
+  code { overflow-wrap: anywhere; }
+  .mapping-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .el-alert { margin: 12px 0; }
+  [role='alert'] { padding: 12px 14px; background: var(--el-color-danger-light-9); border-radius: 5px; }
+  [role='alert'] ul { margin: 8px 0 0; padding-left: 18px; }
+}

@@ -1,0 +1,9 @@
+.customer-directory { display: grid; gap: 16px; min-width: 0; }
+.customer-directory .directory-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.customer-directory .directory-columns > section { min-width: 0; overflow: hidden; }
+.directory-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; min-height: 72px; }
+.directory-section-heading h2 { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.directory-section-heading > span { color: var(--muted); white-space: nowrap; }
+.directory-name { font-weight: 500; }
+.customer-directory :deep(.is-selected td.el-table__cell) { background: var(--el-color-primary-light-9); }
+@media (max-width: 1100px) { .customer-directory .directory-columns { grid-template-columns: minmax(0, 1fr); } }

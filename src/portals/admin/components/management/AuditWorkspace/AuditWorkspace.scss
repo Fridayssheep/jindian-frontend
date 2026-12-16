@@ -1,0 +1,31 @@
+.audit-workspace .admin-toolbar__filters {
+  > .el-input { width: 300px; }
+  > .el-select { width: 160px; }
+}
+.audit-pagination {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px;
+  font-size: 13px; color: var(--el-text-color-secondary);
+  > .el-select { width: 110px; }
+}
+.audit-mobile-list { display: none; }
+.audit-detail {
+  display: grid; gap: 20px; min-width: 0;
+  h2, h3 { margin: 0; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 14px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--el-fill-color-light); font-size: 12px; }
+  dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+  dt { color: var(--el-text-color-secondary); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) {
+  .audit-list-table { display: none; }
+  .audit-mobile-list { display: grid; }
+  .audit-mobile-list article { padding: 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .audit-mobile-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .audit-mobile-heading strong { font-size: 14px; font-weight: 500; }
+  .audit-mobile-list p { margin: 8px 0; overflow-wrap: anywhere; }
+  .audit-mobile-list time, .audit-mobile-list article > span { display: block; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.8; }
+  .audit-workspace .admin-toolbar__filters > .el-input { width: 100%; }
+  .audit-pagination { justify-content: center; gap: 8px; }
+}

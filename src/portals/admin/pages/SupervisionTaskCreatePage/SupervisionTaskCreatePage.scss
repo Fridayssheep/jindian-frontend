@@ -1,0 +1,15 @@
+.supervision-create-page {
+  .admin-resource { gap: 20px; }
+  .supervision-source-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 18px;
+    margin: 20px 0 0;
+    padding: 16px;
+    background: var(--el-fill-color-light);
+    border-radius: 5px;
+    font-size: 13px;
+  }
+  .supervision-source-facts dt { color: var(--muted); }
+  .supervision-source-facts dd { margin: 0; overflow-wrap: anywhere; }
+}

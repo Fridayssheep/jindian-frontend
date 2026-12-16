@@ -1,0 +1,4 @@
+.governance-workspace .admin-toolbar__filters > .el-input { width: 280px; }
+@media (max-width: 640px) {
+  .governance-workspace .admin-toolbar__filters > .el-input { width: 100%; }
+}

@@ -1,0 +1,17 @@
+.brand-people-workspace .brand-people-selector { width: 280px; }
+.brand-people-workspace .admin-toolbar__filters > .el-input { width: 260px; }
+.brand-person-name { font-weight: 500; color: var(--el-text-color-primary); }
+.brand-person-form { display: grid; gap: 20px; }
+.brand-person-context {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 5px;
+  background: var(--el-fill-color-light);
+  span { color: var(--el-text-color-secondary); font-size: 12px; }
+  strong { color: var(--el-text-color-primary); font-weight: 500; }
+}
+@media (max-width: 640px) {
+  .brand-people-workspace .brand-people-selector,
+  .brand-people-workspace .admin-toolbar__filters > .el-input { width: 100%; }
+}

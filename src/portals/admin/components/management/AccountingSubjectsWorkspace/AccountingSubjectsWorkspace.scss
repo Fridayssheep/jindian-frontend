@@ -1,0 +1,26 @@
+.accounting-page { display: grid; gap: 16px; min-width: 0; }
+.accounting-content { min-width: 0; overflow: hidden; }
+.accounting-tabs { padding: 8px 20px 0; }
+.accounting-tabs :deep(.el-tabs__header) { margin-bottom: 0; }
+.accounting-content > .admin-toolbar { padding: 16px 20px; }
+.bank-workspace { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+.bank-workspace > section { min-width: 0; overflow: hidden; }
+.bank-subjects-heading { display: grid; gap: 14px; padding: 18px 16px; border-bottom: 1px solid var(--line); }
+.bank-subjects-heading h2, .bank-empty h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.bank-empty h2 { padding: 20px; }
+.bank-subject { display: flex; align-items: center; gap: 12px; padding: 18px 16px; border-bottom: 1px solid var(--line); }
+.bank-subject > div { min-width: 0; flex: 1; }
+.bank-subject strong, .bank-subject span { display: block; overflow-wrap: anywhere; }
+.bank-subject strong { font-size: 14px; font-weight: 500; }
+.bank-subject span { margin-top: 6px; color: var(--muted); font-size: 12px; }
+.bank-subject.is-selected { background: var(--el-color-primary-light-9); box-shadow: inset 3px 0 var(--el-color-primary); }
+.accounting-page :deep(.bank-accounts-panel > .admin-toolbar) { padding: 18px 20px; }
+.accounting-page :deep(.bank-accounts-panel h2) { margin: 0; font-size: 15px; font-weight: 600; }
+.bank-card-directory { min-width: 0; overflow: hidden; }
+.bank-card-directory__heading { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.bank-card-directory h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.bank-card-directory__note { margin: 6px 0 0; max-width: 760px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.bank-card-directory__meta { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.bank-maintenance { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.bank-maintenance-note { margin: 0; padding: 10px 12px; color: var(--el-color-warning-dark-2); background: var(--el-color-warning-light-9); border-radius: 5px; font-size: 12px; line-height: 1.7; }
+@media (max-width: 900px) { .bank-workspace { grid-template-columns: minmax(0, 1fr); } .bank-subjects { max-height: 330px; overflow: auto !important; } }

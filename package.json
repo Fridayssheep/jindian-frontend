@@ -34,7 +34,8 @@
     "dev:external-entrustment": "node scripts/portal.mjs dev external-entrustment",
     "preview:external-entrustment": "node scripts/preview.mjs --portal external-entrustment",
     "build:bid:test-candidate": "VITE_BID_INTERNAL_API_ENABLED=true node scripts/portal.mjs build bid",
-    "test:operations": "playwright test --config config/playwright/operations.config.ts"
+    "test:operations": "playwright test --config config/playwright/operations.config.ts",
+    "test:admin": "playwright test --config config/playwright/admin.config.ts"
   },
   "dependencies": {
     "@astrojs/vue": "^5.0.0",

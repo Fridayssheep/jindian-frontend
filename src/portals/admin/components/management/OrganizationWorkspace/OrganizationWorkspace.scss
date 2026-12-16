@@ -1,0 +1,31 @@
+.organization-workspace {
+  .admin-toolbar__filters > .el-input { width: 260px; }
+  .admin-toolbar__filters > .el-select { width: 160px; }
+  .organization-selector { width: 280px; }
+}
+.organization-name { font-weight: 500; color: var(--el-text-color-primary); }
+.organization-meta { display: block; margin-top: 4px; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.4; }
+.organization-range { margin: 0; text-align: right; color: var(--el-text-color-secondary); }
+.organization-form { margin-top: 8px; display: grid; gap: 20px; }
+.organization-form__wide { grid-column: 1 / -1; }
+.organization-summary {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 5px;
+  background: var(--el-fill-color-light);
+  > span { color: var(--el-text-color-secondary); font-size: 12px; }
+  strong { font-weight: 500; color: var(--el-text-color-primary); }
+  a { justify-self: start; }
+}
+.organization-repair { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+.organization-repair__body { display: grid; gap: 16px; margin-top: 16px; }
+.organization-repair__body > .el-button { justify-self: start; }
+.organization-appointments-toolbar { margin: 8px 0 16px; }
+.organization-appointment-form { padding: 16px; margin-bottom: 16px; border-radius: 5px; background: var(--el-fill-color-light); }
+.organization-appointments { width: 100%; }
+@media (max-width: 640px) {
+  .organization-workspace .admin-toolbar__filters > .el-input,
+  .organization-workspace .admin-toolbar__filters > .el-select,
+  .organization-workspace .organization-selector { width: 100%; }
+}

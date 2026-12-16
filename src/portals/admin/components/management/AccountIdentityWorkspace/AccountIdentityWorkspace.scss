@@ -1,0 +1,66 @@
+.identity-workspace { display: grid; gap: 20px; min-width: 0; }
+.identity-tabs {
+  min-width: 0;
+  :deep(.el-tabs__header) { margin: 0; }
+  :deep(.el-tabs__content) { display: none; }
+  :deep(.el-tabs__item) { font-size: 14px; }
+}
+.identity-toolbar {
+  .admin-field { width: 240px; max-width: 100%; }
+  .admin-toolbar__actions > a { font-size: 13px; white-space: nowrap; }
+}
+.identity-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; min-width: 0; }
+.identity-panel {
+  min-width: 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.identity-panel__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  h2 { margin: 0; }
+  > span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+}
+.identity-summary {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; gap: 12px; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+}
+.identity-current { margin: 0 0 20px; overflow-wrap: anywhere; }
+.identity-grant {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  .admin-field { flex: 1; min-width: 140px; }
+}
+.identity-legacy-action { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.identity-administrators {
+  .admin-toolbar { margin-bottom: 20px; }
+  h2 { margin: 0; }
+}
+.identity-dialog__person { margin: 0; font-size: 14px; color: var(--el-text-color-primary); }
+.identity-conversion {
+  display: grid;
+  gap: 20px;
+  > .el-button { justify-self: start; }
+  .identity-summary { margin: 0; }
+  > p { margin: 0; }
+  .admin-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+}
+@media (max-width: 1000px) {
+  .identity-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .identity-toolbar .admin-field { width: 100%; }
+  .identity-panel { padding: 16px; }
+  .identity-panel__heading { flex-wrap: wrap; gap: 8px; }
+}

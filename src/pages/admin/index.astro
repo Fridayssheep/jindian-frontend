@@ -1,0 +1,10 @@
+---
+import DepartmentWorkspace from '../../layouts/DepartmentWorkspace.astro'
+import Workspace from '../../portals/admin/Workspace.vue'
+import '../../portals/admin/styles.scss'
+---
+<DepartmentWorkspace portal="admin" title="管理控制台">
+  <Workspace client:only="vue">
+    <p slot="fallback" role="status">正在核验管理权限…</p>
+  </Workspace>
+</DepartmentWorkspace>

@@ -1,0 +1,50 @@
+.role-grant-revocation { display: grid; gap: 16px; }
+.role-grant-revocation__heading h2 { margin-bottom: 4px; }
+.role-grant-revocation__heading p { margin: 0; }
+.role-grant-revocation__loading { margin: 0; }
+.role-grant-accounts { display: grid; gap: 12px; }
+.role-grant-account {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(88px, auto);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+}
+.role-grant-account__identity, .role-grant-item__identity { display: grid; gap: 4px; min-width: 0; }
+.role-grant-account__identity {
+  strong { overflow-wrap: anywhere; }
+  span { font-size: 12px; color: var(--muted); }
+}
+.role-grant-item__identity {
+  strong { font-size: 13px; }
+  span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+}
+.role-grant-account__empty { margin: 0; font-size: 13px; color: var(--muted); }
+.role-grant-item__spacer { min-width: 88px; }
+.role-grant-confirmation {
+  display: grid;
+  gap: 16px;
+  > p { margin: 0; }
+  dl { display: grid; gap: 12px; margin: 0; }
+  dl > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 12px; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+}
+@media (max-width: 820px) {
+  .role-grant-account > header { flex-wrap: wrap; }
+  .role-grant-account li { grid-template-columns: minmax(0, 1fr) auto; }
+  .role-grant-item__spacer { display: none; }
+  .role-grant-account li > .el-button { grid-column: 1 / -1; justify-self: start; }
+}
