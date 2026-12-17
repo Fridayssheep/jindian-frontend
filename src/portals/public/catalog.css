@@ -12,3 +12,19 @@
 :where(.public-app) button.primary { border-color: var(--primary); color: #fff; background: var(--primary); }
 :where(.public-app) button.primary:not(:disabled):hover { border-color: #5790cf; color: #fff; background: #5790cf; }
 :where(.public-app) button:disabled { opacity: .55; }
+
+/* These table cells are generated in the browser after session verification. */
+.governance .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 20px; font-size: 11px; white-space: nowrap; }
+.governance .status-pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.governance .draft { color: #708198; background: #f0f3f7; }
+.governance .pending { color: #986e28; background: #fff5df; }
+.governance .published { color: #277768; background: #e9f5f1; }
+.governance .suspended { color: #a66b2f; background: #fff1e2; }
+.governance .withdrawn { color: #8c6262; background: #f6eded; }
+.governance .table-row-actions { display: flex; align-items: center; gap: 8px; }
+.governance .action-button { height: 26px; margin: 0; padding: 0 12px; font-size: 13px; font-weight: 400; }
+.governance .action-button.primary { color: var(--primary); border-color: #a0cfff; background: #ecf5ff; }
+.governance .action-button.warning { color: #b67b22; border-color: #f3d19e; background: #fdf6ec; }
+.governance .action-button.danger { color: #c15858; border-color: #fab6b6; background: #fef0f0; }
+.governance .action-button.warning:not(:disabled):hover { color: #fff; background: #b67b22; border-color: #b67b22; }
+.governance .action-button.danger:not(:disabled):hover { color: #fff; background: #c15858; border-color: #c15858; }

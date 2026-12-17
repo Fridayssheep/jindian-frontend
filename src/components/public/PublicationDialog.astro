@@ -1,0 +1,66 @@
+---
+interface Props { kind?: 'editor' | 'action' }
+const editing = Astro.props.kind !== 'action'
+const key = editing ? 'editor' : 'action'
+const fields = [
+  { name: 'name', label: '项目标准名称', max: 120, message: '请填写项目标准名称' },
+  { name: 'maskedCode', label: '脱敏项目编号', max: 32, message: '项目编号必须只使用“前三位 + ** + 后四位”的脱敏形式' },
+  { name: 'location', label: '项目所在地', max: 120, message: '请填写项目所在地' },
+  { name: 'type', label: '项目类型', max: 60, message: '请填写项目类型' },
+]
+const reason = `${key}Reason`
+---
+<dialog class={key} aria-labelledby={`${key}-title`}>
+  <h2 id={`${key}-title`}></h2>
+  <button type="button" aria-label="关闭" class="close" data-cancel>×</button>
+  <div class="dialog-prototype-note">{editing && '拟发布字段仅在当前页面内存中修改，不写入项目主档或后端。真实主档有效性、归档状态和查重结果尚未接入。'}</div>
+  <form novalidate autocomplete="off">
+    {editing && fields.map(({ name, label, max, message }) => (
+      <div class="el-form-item" data-validation-field={name}>
+        <label for={`editor-${name}`}>{label}</label>
+        <input id={`editor-${name}`} name={name} type="text" maxlength={max} required
+          placeholder={name === 'maskedCode' ? '前三位 + ** + 后四位' : undefined} aria-describedby={`${name}-error`} />
+        <span class="el-form-item__error" id={`${name}-error`} hidden>{message}</span>
+      </div>
+    ))}
+    <div class="el-form-item reason" data-validation-field={reason}>
+      <label for={reason}>{editing ? '本次修改原因（必填）' : '操作原因（必填）'}</label>
+      <div class="textarea-counter">
+        <textarea id={reason} name={reason} rows="3" maxlength="300" required aria-describedby={`${reason}-error`}
+          placeholder={editing ? undefined : '填写本次状态变更原因'}></textarea>
+        <span aria-hidden="true" data-count>0 / 300</span>
+      </div>
+      <span class="el-form-item__error" id={`${reason}-error`} hidden>{editing ? '请填写本次修改原因' : '请填写本次操作原因'}</span>
+    </div>
+    <footer>
+      <button type="button" data-cancel>取消</button>
+      <button class="primary" type="submit"></button>
+    </footer>
+  </form>
+</dialog>
+<style>
+  :global(body:has(dialog[open])) { overflow: hidden; }
+  dialog { border: 0; padding: 16px; width: min(660px, 94vw); max-width: 94vw; max-height: 80dvh; margin: 15vh auto 0; color: #293647; border-radius: 4px; box-shadow: 0 12px 32px 4px rgb(0 0 0 / 6%), 0 8px 20px rgb(0 0 0 / 12%); }
+  dialog.action { width: min(560px, 94vw); }
+  dialog::backdrop { background: rgb(0 0 0 / 50%); }
+  h2 { font-size: 18px; font-weight: 400; line-height: 24px; margin: 0 0 16px; }
+  .close { position: absolute; top: 7px; right: 8px; border: 0; padding: 0; color: #909399; width: 32px; font-size: 18px; }
+  .dialog-prototype-note { padding: 10px 12px; margin-bottom: 16px; background: #f8f7f2; border: 1px solid #ece5d2; color: #84734f; font-size: 11px; line-height: 1.8; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+  .el-form-item { min-width: 0; padding-bottom: 18px; }
+  .reason, footer { grid-column: 1 / -1; }
+  label { display: block; color: #4b5b6e; font-size: 12px; line-height: 22px; margin-bottom: 8px; }
+  label::before { content: '*' / ''; margin-right: 4px; color: #c15858; }
+  input, textarea { display: block; width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 4px; color: #4b5b6e; }
+  input:focus, textarea:focus { border-color: var(--primary); outline: 0; }
+  .is-error input, .is-error textarea { border-color: #c15858; }
+  .el-form-item__error { display: block; color: #c15858; margin: 2px 0 -16px; line-height: 14px; font-size: 12px; }
+  textarea { padding: 5px 10px 19px; line-height: 1.5; min-height: 73px; resize: vertical; }
+  .textarea-counter { position: relative; }
+  [data-count] { position: absolute; right: 10px; bottom: 4px; font-size: 12px; color: #909399; background: white; pointer-events: none; }
+  footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
+  @media (max-width: 620px) {
+    dialog { margin-top: 4dvh; max-height: 92dvh; }
+    form { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

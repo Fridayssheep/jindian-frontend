@@ -1,0 +1,133 @@
+---
+import { publicColumns } from '../../portals/public/table'
+import SearchPanel from './SearchPanel.astro'
+import ProjectTable from './ProjectTable.astro'
+import PublicationDialog from './PublicationDialog.astro'
+---
+<section class="public-catalog-page">
+  <header class="catalog-heading">
+    <div>
+      <p class="catalog-kicker">PUBLIC PROJECT DIRECTORY</p>
+      <h1>项目公共目录</h1>
+      <p class="catalog-subtitle">项目发布治理与公开字段预览 · 面向内部目录维护人员评审</p>
+    </div>
+    <div class="catalog-actions">
+      <label class="operator-switch">
+        <span>本地演示操作人</span>
+        <select aria-label="本地演示操作人">
+          <option value="A">演示操作人 A</option>
+          <option value="B">演示操作人 B</option>
+        </select>
+      </label>
+      <button type="button" class="primary" data-create>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" /></svg>
+        新建发布草稿
+      </button>
+    </div>
+  </header>
+  <div class="prototype-notice" role="status">
+    <strong>静态评审预览 · 合成示例数据</strong>
+    <span>页面只使用当前构建内的合成样例，不读取或写入业务数据。演示操作人 A/B 仅切换本地交互场景，不代表内部会话角色、数据范围或真实审计记录；公网业务查询保持关闭。</span>
+  </div>
+  <section class="field-boundary" aria-label="公共字段范围">
+    <div class="boundary-title"><span class="boundary-mark"></span>项目公开字段白名单</div>
+    <div class="boundary-content">
+      <div class="boundary-tags">{publicColumns.map(title => <span>{title}</span>)}</div>
+      <p>编号只展示前三位与后四位；仅按项目名称或所在地查询。此原型不含详情、总数、导出和无条件浏览。</p>
+    </div>
+  </section>
+  <section class="catalog-panel">
+    <div class="catalog-tabs">
+      <div role="tablist" aria-label="目录评审视图">
+        <button type="button" role="tab" id="governance-tab" aria-controls="governance" aria-selected="true">发布治理</button>
+        <button type="button" role="tab" id="preview-tab" aria-controls="preview" aria-selected="false" tabindex="-1">已发布字段预览</button>
+      </div>
+      <div role="tabpanel" id="governance" aria-labelledby="governance-tab">
+        <div class="catalog-search-box">
+          <SearchPanel label="发布治理筛选" />
+          <p class="catalog-hint">至少填写一个条件；每个已填写条件不少于 2 个字符。结果固定最多 20 条，不提供总数与翻页总量。</p>
+        </div>
+        <ProjectTable kind="governance" />
+      </div>
+      <div role="tabpanel" id="preview" aria-labelledby="preview-tab" hidden>
+        <div class="preview-caption">
+          <div><strong>只读公开投影预览</strong><span>仅显示“已发布”示例记录中的白名单字段</span></div>
+          <div class="preview-badge">无详情入口</div>
+        </div>
+        <ProjectTable kind="preview" />
+      </div>
+      <div class="catalog-empty" role="status">
+        <svg viewBox="0 0 160 136" width="160" height="136" aria-hidden="true">
+          <ellipse cx="80" cy="124" rx="66" ry="10" fill="#f5f7fa" />
+          <path d="m24 58 34-16h62l18 16-30 12H44z" fill="#e5e8ec" />
+          <path d="m52 45 18-35 68 28-21 49-56-15z" fill="#f0f2f5" />
+          <path d="m70 10 48 46-66-11z" fill="#f7f8fa" />
+          <path d="m24 58 81 5v58H24z" fill="#f0f2f5" />
+          <path d="m105 63 33-5v56l-33 7z" fill="#e6e9ed" />
+          <path d="m24 58-15 18 77 7 19-20zm81 5 13 18 33-6-13-17z" fill="#f7f8fa" />
+        </svg>
+        <p>请输入项目名称或所在地开始查询</p>
+      </div>
+      <div class="catalog-hint preview-hint" hidden>此处是本地字段范围示意，不是开放的公网搜索，也不代表真实发布状态。</div>
+    </div>
+  </section>
+  <div class="workflow-note">
+    <strong>状态流转边界</strong>
+    <span>草稿 → 待审批 →（异人审批）已发布；退回回到草稿。已发布可暂停或撤回；暂停后须重新提交并再次审批。已撤回版本不能直接恢复，需新建版本重新审批。</span>
+  </div>
+  <PublicationDialog kind="editor" />
+  <PublicationDialog kind="action" />
+  <p class="catalog-message" role="status" hidden></p>
+</section>
+<style>
+  .public-catalog-page { max-width: 1560px; margin: 0 auto; color: #293647; }
+  .catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+  .catalog-actions { display: flex; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+  .operator-switch { display: grid; gap: 6px; color: #64748a; font-size: 11px; }
+  .catalog-heading h1 { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: .3px; }
+  .catalog-kicker { font-size: 10px; letter-spacing: 1.5px; color: #8493a4; margin-bottom: 6px; }
+  .catalog-subtitle { color: #788697; font-size: 12px; margin-top: 7px; line-height: 1.7; }
+  .prototype-notice { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; gap: 14px; padding: 13px 16px; margin-bottom: 14px; border: 1px solid #ecd9ad; border-left: 3px solid #c48a30; background: #fffaf0; color: #80663b; font-size: 12px; line-height: 1.8; }
+  .prototype-notice strong { color: #88611d; font-size: 12px; font-weight: 600; }
+  .field-boundary { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 16px; padding: 15px 18px; margin-bottom: 16px; background: #f7f9fc; border: 1px solid #e2e8f0; border-radius: 5px; }
+  .boundary-title { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 12px; padding-top: 2px; color: #40536c; }
+  .boundary-mark { width: 3px; height: 14px; background: #38817a; border-radius: 2px; }
+  .boundary-content p, .catalog-hint { color: #7d8a9b; font-size: 11px; line-height: 1.8; margin-top: 8px; }
+  .boundary-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+  .catalog-panel { background: #fff; border: 1px solid #e1e6ed; border-radius: 5px; min-width: 0; overflow: hidden; }
+  .catalog-tabs { padding: 0 18px 18px; }
+  .catalog-search-box { padding: 18px 2px 15px; border-bottom: 1px solid #edf0f4; }
+  .preview-caption { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 2px 13px; }
+  .preview-caption strong, .preview-caption span { display: block; }
+  .preview-caption strong { font-size: 13px; font-weight: 600; color: #3c4e63; }
+  .preview-caption span { font-size: 11px; color: #8491a0; margin-top: 5px; }
+  .preview-hint { padding: 10px 0 0; }
+  .workflow-note { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; padding: 14px 16px; margin-top: 14px; border: 1px solid #e5eaf0; border-radius: 4px; color: #778597; font-size: 11px; line-height: 1.8; background: #fff; }
+  .workflow-note strong { color: #53647a; font-size: 11px; }
+  @media (max-width: 900px) {
+    .prototype-notice { grid-template-columns: 1fr; gap: 3px; }
+    .field-boundary { grid-template-columns: 1fr; gap: 10px; }
+    .workflow-note { grid-template-columns: 1fr; gap: 4px; }
+  }
+  .operator-switch select { width: 178px; height: 32px; padding: 0 11px; color: #4b5b6e; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+  .operator-switch select:focus-visible { outline: 1px solid var(--primary); }
+  .catalog-actions .primary { display: inline-flex; align-items: center; gap: 6px; }
+  .boundary-tags span, .preview-badge { display: inline-flex; align-items: center; padding: 0 9px; height: 24px; font-size: 12px; border: 1px solid #dce5ef; border-radius: 4px; color: #536c86; background: #fff; }
+  .preview-badge { color: #298876; background: #f0f9eb; border-color: #e1f3d8; }
+  [role=tablist] { display: flex; gap: 40px; height: 40px; margin-bottom: -1px; border-bottom: 2px solid #e4e7ed; }
+  [role=tab] { height: 40px; border: 0; padding: 0; background: transparent; color: #293647; border-radius: 0; }
+  [role=tab]:not(:disabled):hover { background: transparent; color: var(--primary); }
+  [role=tab][aria-selected=true] { color: var(--primary); border-bottom: 2px solid currentColor; }
+  .catalog-empty { display: grid; place-items: center; padding-block: 48px 52px; color: #909399; }
+  .catalog-empty p { margin: 20px 0 0; }
+  .catalog-message { position: fixed; z-index: 1; left: 50%; top: 16px; transform: translateX(-50%); max-width: 95vw; width: max-content; margin: 0; padding: 12px 16px; background: #f0f9eb; color: #298876; border: 1px solid #e1f3d8; border-radius: 4px; pointer-events: none; }
+  .catalog-message.warning { color: #986e28; background: #fdf6ec; border-color: #faecd8; }
+  @media (max-width: 620px) {
+    .catalog-heading { align-items: flex-start; flex-direction: column; }
+    .catalog-heading h1 { font-size: 20px; }
+    .catalog-actions { width: 100%; flex-wrap: wrap; }
+    .operator-switch { flex: 1; min-width: 178px; }
+    .catalog-tabs { padding: 0 12px 12px; }
+    .preview-caption { align-items: flex-start; flex-direction: column; }
+  }
+</style>

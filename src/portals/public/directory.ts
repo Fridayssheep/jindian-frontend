@@ -31,6 +31,18 @@ export async function openDirectory(root: HTMLElement) {
   account.hidden = signOut.hidden = false
   signOut.addEventListener('click', logout)
 
+  if (new URLSearchParams(location.search).get('mode') === 'demo') {
+    message.textContent = '正在加载合成示例…'
+    const module = await import('./demoCatalog').catch(() => null)
+    if (!module) {
+      message.setAttribute('role', 'alert')
+      message.textContent = '合成示例加载失败，请刷新页面重试。'
+      return
+    }
+    message.replaceWith(root.querySelector<HTMLTemplateElement>('#demo-catalog')!.content)
+    module.bindDemoCatalog(root)
+    return
+  }
   if (!identity.capabilities.includes('PROJECT_SEARCH')) {
     message.setAttribute('role', 'alert')
     message.textContent = '当前合作方没有项目查询权限。'

@@ -10,11 +10,18 @@ const formats = {
 }
 const { label, widths } = formats[kind]
 const minWidth = widths.reduce((sum, value) => sum + value, 0)
+const fixed = kind === 'partner' ? [] : [1, 4]
+const fixedWidth = widths.reduce((sum, width, index) => fixed.includes(index) ? sum + width : sum, 0)
+function columnWidth(width: number, index: number) {
+  if (fixed.includes(index)) return `${width}px`
+  const ratio = width / (minWidth - fixedWidth)
+  return `calc(${ratio * 100}% - ${ratio * fixedWidth}px)`
+}
 const columns = kind === 'governance' ? [...publicColumns.slice(0, 4), '发布状态', '操作'] : publicColumns
 ---
 <div class={`table-wrap ${kind}`} hidden>
   <table aria-label={label} style={`min-width:${minWidth}px`}>
-    <colgroup>{widths.map(width => <col style={`width:${100 * width / minWidth}%`} />)}</colgroup>
+    <colgroup>{widths.map((width, index) => <col style={`width:${columnWidth(width, index)}`} />)}</colgroup>
     <thead><tr>{columns.map(title => <th scope="col"><div class="cell">{title}</div></th>)}</tr></thead>
     <tbody></tbody>
   </table>
