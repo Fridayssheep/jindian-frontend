@@ -1,0 +1,45 @@
+.project-filing-tasks-page {
+  display: grid;
+  gap: 16px;
+  color: var(--text, #243247);
+}
+
+.filing-detail-title,
+.filing-list-summary,
+.filing-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.filing-eyebrow { margin: 0; color: var(--primary, #3169a8); font-size: 12px; font-weight: 600; }
+.filing-description,
+.filing-readonly-note,
+.filing-pagination,
+.filing-list-summary { color: var(--muted, #718096); font-size: 12px; }
+.filing-description { margin: 0; line-height: 1.6; }
+.filing-state-panel { min-height: 220px; padding: 22px; }
+.filing-state-panel > p { margin: 12px 0 0; color: var(--muted, #718096); font-size: 12px; text-align: center; }
+.filing-table-panel { min-width: 0; padding: 14px; }
+.filing-list-summary { padding: 2px 2px 12px; }
+.filing-list-summary strong { color: var(--text, #243247); font-size: 16px; }
+.filing-pagination { padding: 14px 2px 0; }
+.filing-detail-panel { padding: 22px; }
+.filing-detail-title { padding-bottom: 18px; border-bottom: 1px solid var(--line, #dfe6ef); }
+.filing-detail-title h2 { margin: 5px 0 0; font-size: 20px; }
+.filing-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; margin: 20px 0; }
+.filing-detail-grid > div { min-width: 0; }
+.filing-detail-grid dt { margin-bottom: 6px; color: var(--muted, #718096); font-size: 12px; }
+.filing-detail-grid dd { margin: 0; overflow-wrap: anywhere; font-size: 14px; }
+.filing-detail-grid .filing-reason { grid-column: 1 / -1; }
+.filing-readonly-note { margin: 0; padding-top: 14px; border-top: 1px solid var(--line, #dfe6ef); line-height: 1.6; }
+
+@media (max-width: 760px) {
+  .filing-detail-grid { grid-template-columns: 1fr; }
+  .filing-detail-grid .filing-reason { grid-column: auto; }
+  .filing-pagination { align-items: flex-start; flex-direction: column; }
+}
+.filing-completion-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5e7eb; max-width: 620px; }
+.filing-completion-form h3 { margin: 0 0 16px; font-size: 16px; }
+.filing-form-hint { margin: -7px 0 14px; color: var(--muted, #718096); font-size: 12px; line-height: 1.5; }

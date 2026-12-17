@@ -1,0 +1,12 @@
+.internal-api-unavailable {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.internal-api-unavailable :deep(.el-result__subtitle) {
+  max-width: 620px;
+  line-height: 1.7;
+}

@@ -1,0 +1,16 @@
+﻿.tender-detail-page{padding:18px 20px 32px;background:#f3f6fa;min-height:100%;}.back-link{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#2d6eb5;cursor:pointer;margin:0 0 10px;font-size:13px}.detail-tabs{background:transparent}.detail-tabs :deep(.el-tabs__header){margin:0 0 14px}.detail-tabs :deep(.el-tabs__item){font-size:14px}.detail-card{background:#fff;border:1px solid #dbe5ef;border-radius:4px;padding:18px 20px}.form-divider{color:#1d64aa;font-weight:600;font-size:14px;border-bottom:1px solid #9bc2e4;padding-bottom:9px;margin-bottom:16px}.detail-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px}.detail-fields :deep(.el-form-item){margin-bottom:14px}.detail-fields :deep(.el-form-item__label){color:#52739a;font-size:13px}.detail-fields :deep(.el-input__wrapper){box-shadow:0 0 0 1px #d4e0ec inset;background:#fff}.section-toolbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}.section-toolbar .form-divider{margin-bottom:0;flex:1}.finance-table{border:1px solid #dbe5ef;border-radius:4px;overflow:hidden}.finance-table :deep(th.el-table__cell){background:#edf5fc;color:#4a6684}.table-footer{padding:10px 12px;color:#7890a8;font-size:12px;text-align:right;border-top:1px solid #e5edf5}.ledger-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}.ledger-summary>div{padding:14px 16px;background:#f4f8fc;border:1px solid #dbe7f2;border-radius:4px}.ledger-summary span{display:block;color:#6d8299;font-size:12px}.ledger-summary strong{display:block;margin-top:8px;color:#235f96;font-size:20px}.drawer-note{margin-top:18px;color:#6e8299}@media(max-width:1100px){.detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-summary{grid-template-columns:repeat(2,1fr)}}
+.detail-card + .detail-card { margin-top: 16px; }
+.owner-section .el-select { width: 220px; margin-right: 12px; }
+.task-drawer-form { margin-top: 20px; }
+.task-drawer-form .el-select { width: 100%; }
+.task-drawer-form > .el-button { margin-bottom: 20px; }
+.task-pending { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e1e7ef; margin-bottom: 12px; }
+.section-toolbar { gap: 12px; }
+@media (max-width: 600px) {
+  .tender-detail-page { padding: 12px; }
+  .detail-card { padding: 14px 12px; }
+  .detail-fields { grid-template-columns: minmax(0, 1fr); }
+  .owner-section :deep(.el-form-item__content) { gap: 8px; }
+  .owner-section .el-select { width: 100%; margin-right: 0; }
+  .ledger-summary > div { padding: 12px 8px; }
+}

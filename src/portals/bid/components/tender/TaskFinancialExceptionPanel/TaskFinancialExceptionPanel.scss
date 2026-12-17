@@ -1,0 +1,10 @@
+.task-financial-exception-panel {
+  margin: 20px 0; padding: 18px; border: 1px solid var(--el-border-color-light); border-radius: 8px; background: var(--el-bg-color);
+  .exception-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h3, h4 { margin: 8px 0; }
+  p, li { line-height: 1.6; overflow-wrap: anywhere; }
+  .exception-form, .exception-detail { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--el-border-color-light); }
+  .exception-form { max-width: 720px; }
+  .exception-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .el-alert { margin: 10px 0; }
+}

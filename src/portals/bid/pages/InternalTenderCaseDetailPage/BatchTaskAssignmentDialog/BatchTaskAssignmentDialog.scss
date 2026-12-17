@@ -1,0 +1,98 @@
+.batch-assignment-toolbar,
+.batch-assignment-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.batch-assignment-toolbar {
+  margin-bottom: 12px;
+
+  .el-select {
+    width: min(240px, 100%);
+  }
+}
+
+.batch-assignment-table-region {
+  max-height: min(48vh, 440px);
+  max-height: min(48dvh, 440px);
+  overflow: auto;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: var(--el-border-radius-base);
+}
+
+.batch-assignment-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: var(--el-font-size-base);
+
+  th,
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--el-fill-color-light);
+    white-space: nowrap;
+
+    &:first-child {
+      width: 44px;
+    }
+  }
+
+  tbody th {
+    width: 28%;
+    overflow-wrap: anywhere;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+.batch-assignment-target {
+  width: 28%;
+  min-width: 160px;
+
+  .el-select {
+    width: 100%;
+  }
+}
+
+.batch-assignment-code,
+.batch-assignment-reason,
+.batch-assignment-row-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--el-text-color-secondary);
+  font-size: var(--el-font-size-small);
+  font-weight: normal;
+}
+
+.batch-assignment-message,
+.batch-assignment-row-error {
+  color: var(--el-color-danger);
+}
+
+.batch-assignment-footer {
+  justify-content: space-between;
+  text-align: left;
+  color: var(--el-text-color-regular);
+}
+
+.batch-assignment-submit-error {
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.batch-assignment-actions {
+  margin-left: auto;
+}

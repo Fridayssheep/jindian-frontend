@@ -1,0 +1,106 @@
+@use "../../../../../../shared/components/finance/FinanceBankAccountFields/FinanceAccountLayout";
+
+.finance-registration-relationship-editor {
+  display: grid;
+  gap: 12px;
+
+  &__parties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__heading,
+  &__row-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__heading {
+    justify-content: space-between;
+  }
+
+  &__heading span,
+  &__row > div > span {
+      color: var(--el-text-color-secondary);
+      font-size: 12px;
+  }
+
+  &__rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__row {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: 8px;
+
+    > div:not(.finance-registration-relationship-editor__row-title) {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+
+  &__direction {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 4px !important;
+  }
+
+  &__row-title {
+    color: var(--el-color-primary);
+    font-weight: 600;
+  }
+
+  &__error {
+    display: block;
+    margin-top: 6px;
+    color: var(--el-color-danger);
+  }
+
+  &__note {
+    margin: 0;
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+  }
+}
+
+.finance-account-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.finance-account-subject-hint {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f3f6f9;
+  color: #8a98a8;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .finance-registration-relationship-editor {
+    &__heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__rows {
+      grid-template-columns: 1fr;
+    }
+  }
+}

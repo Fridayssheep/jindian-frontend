@@ -1,0 +1,8 @@
+.finance-task-parties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px;
+  [role="alert"] { color: var(--el-color-danger); }
+}

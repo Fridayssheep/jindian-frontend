@@ -1,0 +1,40 @@
+.task-funds-request-panel {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid #dce5ee;
+  border-radius: 8px;
+  background: #fff;
+
+  .funds-request-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h3 { margin: 4px 0; }
+  p { line-height: 1.6; }
+  .funds-request-guidance { margin: 8px 0; color: #667085; font-size: 13px; }
+  .funds-request-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .guarantee-fee-entrusted-choice,
+  .commission-entrusted-readonly {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    background: #f5f8fc;
+    border: 1px solid #dfe8f3;
+    border-radius: 4px;
+  }
+  .commission-entrusted-readonly strong { font-weight: 600; }
+  .guarantee-fee-entrusted-label { color: #344054; font-weight: 600; }
+  .guarantee-fee-entrusted-choice small,
+  .commission-entrusted-readonly small { color: #667085; }
+  .bond-applicability { padding: 12px 0; display: grid; gap: 12px; max-width: 650px; }
+  .bond-applicability-confirmed { display: flex; gap: 10px; align-items: center; margin: 12px 0; padding: 10px 12px; border-radius: 6px; color: #1f6b45; background: #edf8f1; }
+  .funds-summary { margin: 12px 0; color: #475569; font-weight: 600; }
+  .el-alert { margin: 10px 0; }
+}
+.task-funds-request-panel--settlement {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}

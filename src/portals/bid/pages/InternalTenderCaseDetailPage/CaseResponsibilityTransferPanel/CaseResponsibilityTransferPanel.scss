@@ -1,0 +1,43 @@
+.case-responsibility-transfer {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.case-responsibility-transfer .case-section-heading {
+  margin-bottom: 0;
+}
+
+.case-responsibility-transfer .case-section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.case-responsibility-transfer .case-section-heading p {
+  margin: 0;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.case-responsibility-transfer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.case-responsibility-transfer__controls :deep(.el-select) {
+  width: min(420px, 100%);
+}
+
+@media (max-width: 700px) {
+  .case-responsibility-transfer__controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .case-responsibility-transfer__controls :deep(.el-select) {
+    width: 100%;
+  }
+}

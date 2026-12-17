@@ -1,0 +1,17 @@
+// 收款登记页只保留本页独有的少量补充样式：表单卡片、分节标题、明细表与任务选择器
+// 统一复用 PaymentRequestWorkspace.scss 中的 prototype-* 共享样式，避免两页出现两套写法。
+.income-workflow-page {
+  .prototype-income-form-card > .form-divider:not(:first-child) { margin-top: 18px; }
+  .prototype-income-form-card > .form-divider + .prototype-detail-title { margin-top: 0; }
+  .income-receipts { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .prototype-expense-table .el-input-number { width: 100%; min-width: 0; }
+  .el-dialog { max-width: calc(100vw - 32px); }
+  // 同名二级任务以“名称（序号） 任务编号”单行展示，不换行；编号用小字跟在名称后。
+  .finance-task-code { margin-left: 6px; color: #8a99a8; font-size: 11px; font-weight: 400; }
+  .finance-task-duplicate-hint { margin: 0 0 8px; color: #6b7c8f; font-size: 12px; line-height: 1.6; }
+}
+
+// 上传弹窗已提供遮罩和状态提示，避免表单加载遮罩叠在其下。
+body:has(.business-document-upload-overlay .business-document-upload-dialog) .income-record-workspace > .el-loading-mask {
+  visibility: hidden;
+}

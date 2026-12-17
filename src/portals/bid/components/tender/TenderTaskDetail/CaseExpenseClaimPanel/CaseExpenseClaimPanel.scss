@@ -1,0 +1,108 @@
+.case-expense-claim-panel {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dde5ee;
+  border-radius: 6px;
+
+  .el-alert {
+    margin: 14px 0;
+  }
+
+  .el-table {
+    margin: 14px 0;
+  }
+}
+
+.case-expense-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+
+  h3 {
+    margin: 0;
+    color: #344a60;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    max-width: 900px;
+    margin: 7px 0 0;
+    color: #8290a0;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.case-expense-history {
+  padding: 12px 0;
+  margin: 12px 0;
+  border-top: 1px solid #edf0f4;
+
+  summary {
+    color: #526b83;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #75879a;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.case-expense-return,
+.case-expense-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.case-expense-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(200px, 260px);
+  gap: 0 14px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #edf0f4;
+
+  .el-form-item {
+    margin-bottom: 14px;
+  }
+}
+
+.case-expense-line {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+  width: 100%;
+
+  .el-input {
+    min-width: 180px;
+    flex: 1;
+  }
+}
+
+.case-expense-actions {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  .case-expense-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .case-expense-form {
+    grid-template-columns: 1fr;
+  }
+
+  .case-expense-line {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,21 @@
+@use '../../../../shared/styles/directory-feedback' as feedback;
+
+
+@include feedback.directory-feedback;
+
+.people-page { display: flex; flex-direction: column; gap: 16px; }
+.people-layout { display: block; }
+.panel { background: #fff; border: 1px solid #e5e9f0; padding: 18px; min-width: 0; }
+.panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.panel-title h2 { margin: 0; font-size: 16px; }
+.detail-actions { display: flex; gap: 8px; margin: 16px 0; }
+.person-panel h3 { font-size: 14px; margin: 22px 0 12px; }
+.edit-fields { display: flex; flex-direction: column; gap: 12px; }
+.department-people-list { border: 0; padding: 0; }
+.department-people-list :deep(.people-list__title) { margin-bottom: 16px; }
+.department-people-list :deep(.people-list__no-account) { color: #697586; }
+.department-people-list :deep(.el-pagination) { margin-top: 14px; }
+
+@media (max-width: 900px) {
+  .department-people-list :deep(.people-list__stats) { gap: 12px; }
+}

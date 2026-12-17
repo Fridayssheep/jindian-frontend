@@ -1,0 +1,21 @@
+.task-management-page { display: grid; gap: 16px; }
+.task-management-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.task-management-heading h1 { margin: 0; font-size: 22px; }
+.task-management-heading p { margin: 6px 0 0; color: var(--text-secondary, #7c8798); }
+.task-case-picker { display: grid; gap: 4px; }
+.task-state-panel { padding: 28px; }
+.task-management-table { padding: 16px; overflow-x: auto; }
+.task-batch-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--text-secondary, #7c8798); font-size: 12px; }
+.task-caption { color: var(--text-secondary, #7c8798); font-size: 12px; margin-top: 4px; }
+.task-assignment-description { color: var(--text-secondary, #7c8798); margin: 0 0 16px; }
+.task-time-node-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.task-time-node-grid .el-date-editor { width: 100%; }
+.task-management-page .el-dialog .el-select { width: 100%; }
+.task-management-page .el-dialog .el-form-item .el-checkbox { margin-bottom: 8px; }
+.task-management-table .el-pagination { margin-top: 16px; justify-content: flex-end; }
+
+@media (max-width: 680px) {
+  .task-management-heading { align-items: flex-start; }
+  .task-time-node-grid { grid-template-columns: 1fr; gap: 0; }
+  .task-batch-toolbar { align-items: flex-start; flex-direction: column; }
+}

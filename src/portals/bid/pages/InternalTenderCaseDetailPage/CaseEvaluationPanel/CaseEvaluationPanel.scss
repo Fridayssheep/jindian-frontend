@@ -1,0 +1,12 @@
+.case-evaluation-panel {
+  padding: 20px;
+  h2 { margin: 0 0 12px; font-size: 15px; }
+  .el-form { margin-top: 16px; }
+  .el-select { min-width: 260px; max-width: 100%; }
+  .el-table { margin-bottom: 16px; }
+}
+.case-evaluation-note { color: var(--el-text-color-secondary); font-size: 12px; }
+.case-evaluation-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.case-evaluation-history { border-top: 1px solid var(--el-border-color-light); padding-top: 14px; margin-top: 16px; font-size: 12px; }
+.case-evaluation-outcome { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--el-text-color-secondary); font-size: 12px; }
+.case-evaluation-outcome-pending { color: var(--el-color-warning); font-size: 12px; }

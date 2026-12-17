@@ -1,0 +1,22 @@
+.internal-case-create-page { display: grid; gap: 12px; padding-bottom: 88px; min-width: 0; }
+.case-create-section { padding: 16px 20px; min-width: 0; }
+.case-create-section h2 { margin: 0 0 12px; font-size: 15px; color: #205ea8; border-bottom: 1px solid #dbe5f0; padding-bottom: 8px; }
+.case-create-section :deep(.el-select) { width: 100%; }
+.case-create-section :deep(.el-form-item) { margin-bottom: 10px; }
+.field-help { margin: 4px 0 0; color: #718096; font-size: 12px; line-height: 1.5; }
+.readonly-grid, .form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; }
+.readonly-grid, .case-create-source { background: #f8fafc; border: 1px solid #e2e8f0; }
+.case-create-source { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; margin-bottom: 14px; padding: 10px 12px; }
+.case-create-source div { display: grid; gap: 5px; min-width: 0; }
+.case-create-source span { color: #718096; font-size: 12px; }
+.case-create-source strong { color: #25364a; font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.case-create-pagination { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #718096; font-size: 12px; }
+.case-create-pagination span { margin-right: auto; }
+.readonly-grid { margin-top: 6px; padding: 10px 12px; }
+.readonly-grid div { display: grid; gap: 4px; color: #718096; font-size: 12px; }
+.readonly-grid strong { color: #25364a; font-size: 14px; font-weight: 500; }
+.muted { color: #718096; }
+.case-create-autosave { margin-right: auto; color: #718096; font-size: 12px; }
+.case-create-actions { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; background: #fff; border-top: 1px solid #e6edf3; }
+@media (max-width: 900px) { .readonly-grid, .form-grid, .case-create-source { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .readonly-grid, .form-grid, .case-create-source { grid-template-columns: 1fr; } .case-create-actions { flex-wrap: wrap; justify-content: stretch; } .case-create-actions :deep(.el-button) { flex: 1; margin-left: 0; } }

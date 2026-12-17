@@ -1,0 +1,38 @@
+:root {
+  --workspace-card-max-width: 1800px;
+  --workspace-top-gap: 24px;
+  --workspace-inline-gap: 28px;
+  --workspace-bottom-gap: 28px;
+}
+
+.workspace {
+  padding: var(--workspace-top-gap) var(--workspace-inline-gap) var(--workspace-bottom-gap);
+}
+
+@media (min-width: 1700px) {
+  :root { --workspace-inline-gap: 36px; }
+}
+
+@media (max-width: 1150px) {
+  :root {
+    --workspace-top-gap: 20px;
+    --workspace-inline-gap: 20px;
+    --workspace-bottom-gap: 20px;
+  }
+
+  .workspace {
+    padding: var(--workspace-top-gap) var(--workspace-inline-gap) var(--workspace-bottom-gap);
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --workspace-top-gap: 18px;
+    --workspace-inline-gap: 18px;
+    --workspace-bottom-gap: 18px;
+  }
+
+  .workspace {
+    padding: var(--workspace-top-gap) var(--workspace-inline-gap) var(--workspace-bottom-gap);
+  }
+}

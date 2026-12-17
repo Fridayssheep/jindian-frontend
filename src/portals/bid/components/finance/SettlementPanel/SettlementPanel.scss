@@ -1,0 +1,39 @@
+.settlement-workspace { display: grid; gap: 16px; color: #263b53; }
+.settlement-workspace--embedded { gap: 12px; }
+.workspace-heading h1 { margin: 4px 0 6px; color: #243b55; font-size: 21px; }
+.workspace-heading p, .panel-heading p { margin: 0; color: #778aa0; font-size: 13px; line-height: 1.6; }
+.status-chip { flex: 0 0 auto; padding: 6px 11px; border-radius: 16px; color: #46627f; background: #eef3f8; font-size: 12px; }
+.status-SUBMITTED { color: #8b5b0b; background: #fff4de; }
+.status-CONFIRMED { color: #285e9b; background: #eaf3ff; }
+.status-FINANCE_CONFIRMED { color: #24784a; background: #e9f8ef; }
+.panel { padding: 18px; background: #fff; border: 1px solid #dce6f0; border-radius: 6px; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.panel-heading h2 { margin: 0 0 5px; color: #255f98; font-size: 16px; }
+.panel h3 { margin: 18px 0 9px; color: #435c77; font-size: 14px; }
+.settlement-customer { margin-bottom: 12px; display: grid; gap: 5px; width: min(100%, 360px); color: #647b93; font-size: 12px; }
+.settlement-remark { display: grid; gap: 6px; margin-top: 12px; color: #435c77; font-size: 13px; }
+.settlement-remark span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.formula-row { display: grid; grid-template-columns: minmax(210px, 0.7fr) minmax(190px, 0.6fr) minmax(230px, 1fr); align-items: end; gap: 14px; }
+.formula-row label { color: #647b93; font-size: 12px; }
+.formula-row .el-select, .formula-row .el-input { display: block; width: 100%; margin-top: 5px; }
+.formula-rule { align-self: center; padding: 10px 12px; border-left: 3px solid #8bb4df; background: #f4f8fc; color: #637b93; font-size: 12px; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.totals-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 14px 0; }
+.totals-grid > div, .result-breakdown > div { padding: 12px; border: 1px solid #e3ebf3; background: #f7f9fc; }
+.totals-grid span, .result-breakdown span { display: block; color: #71859a; font-size: 12px; }
+.totals-grid strong, .result-breakdown strong { display: block; margin-top: 7px; color: #284e75; font-size: 15px; }
+.result-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 14px 0 12px; }
+.result-breakdown .emphasis { border-color: #bad4ed; background: #edf5ff; }
+.result-panel summary { color: #255f98; font-weight: 600; cursor: pointer; }
+.result-panel details[open] > summary { margin-bottom: 14px; }
+.chosen-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.chosen-sources > div { display: grid; gap: 5px; padding: 11px 12px; border: 1px solid #e4ebf2; font-size: 12px; }
+.chosen-sources strong { color: #425c77; }
+.chosen-sources span { color: #71859a; }
+.source-amount-hint { margin: 9px 0 14px; color: #71859a; font-size: 12px; line-height: 1.6; }
+.history-block { margin-top: 17px; padding-top: 13px; border-top: 1px solid #e5edf5; }
+.history-block h3 { margin: 0 0 7px; }
+.snapshot-line { padding: 7px 0; border-bottom: 1px solid #eef2f6; color: #687f97; font-size: 12px; }
+:deep(.el-alert) { margin-bottom: 12px; }
+@media (max-width: 980px) { .formula-row { grid-template-columns: 1fr 1fr; } .formula-rule { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .formula-row, .totals-grid, .result-breakdown, .chosen-sources { grid-template-columns: 1fr; } }

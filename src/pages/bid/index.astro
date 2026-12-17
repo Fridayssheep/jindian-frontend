@@ -1,0 +1,11 @@
+---
+import WorkspaceDocument from '../../layouts/WorkspaceDocument.astro'
+import Workspace from '../../portals/bid/Workspace.vue'
+import 'element-plus/dist/index.css'
+import '../../shared/styles/element-plus-table.scss'
+import '../../portals/bid/styles/theme.scss'
+import '../../portals/bid/styles/workspace.scss'
+---
+<WorkspaceDocument portal="bid" title="投标部门系统">
+  <div id="app" class="portal-shell"><Workspace client:only="vue"><p slot="fallback" role="status">正在核验投标工作区…</p></Workspace></div>
+</WorkspaceDocument>

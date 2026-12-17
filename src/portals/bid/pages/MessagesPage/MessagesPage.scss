@@ -1,0 +1,21 @@
+.messages-page { max-width: 1120px; margin: 0 auto; }
+.messages-panel { padding: 24px; }
+.messages-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.messages-heading h2 { margin: 0; color: var(--ink-strong, #1f2937); font-size: 20px; }
+.messages-heading p { margin: 6px 0 0; color: var(--ink-muted, #6b7280); font-size: 13px; }
+.message-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line, #e5e7eb); }
+.message-item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 18px 4px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.message-item.unread { background: #f8fbff; }
+.message-status { color: #909399; font-size: 12px; white-space: nowrap; }
+.message-item.unread .message-status { color: #2563eb; font-weight: 600; }
+.status-dot { display: inline-block; width: 7px; height: 7px; margin: 0 6px 1px 0; border-radius: 50%; background: #c0c4cc; }
+.message-item.unread .status-dot { background: #2563eb; }
+.message-body h3 { margin: 0 0 6px; color: #303133; font-size: 15px; }
+.message-body p { margin: 0; color: #606266; line-height: 1.6; white-space: pre-wrap; }
+.message-item time { color: #909399; font-size: 12px; white-space: nowrap; }
+.messages-note { margin: 16px 0 0; color: #909399; font-size: 12px; }
+@media (max-width: 680px) {
+  .messages-panel { padding: 16px; }
+  .message-item { grid-template-columns: 1fr; gap: 8px; }
+  .message-item time { grid-row: 3; }
+}

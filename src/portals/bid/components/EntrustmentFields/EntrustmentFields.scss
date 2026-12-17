@@ -1,0 +1,14 @@
+.directory-picker-input {
+  :deep(.el-input__wrapper),
+  :deep(.el-input__inner) {
+    cursor: pointer;
+  }
+}
+
+.region-legacy-note {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: #a36a12;
+  font-size: 12px;
+  line-height: 1.45;
+}

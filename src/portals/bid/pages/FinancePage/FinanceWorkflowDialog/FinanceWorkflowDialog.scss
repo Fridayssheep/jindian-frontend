@@ -1,0 +1,98 @@
+@use '../../../../../shared/styles/form-validation' as validation;
+
+.finance-workflow-content {
+  display: contents;
+}
+
+.finance-workflow-record-body {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.finance-workflow-record-body--compact {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.finance-workflow-drawer-actions {
+  justify-content: flex-end;
+}
+
+.el-dialog.finance-workflow-record-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  padding: 0;
+
+  .el-dialog__header {
+    flex: 0 0 auto;
+    padding: 20px 24px 14px;
+  }
+
+  .el-dialog__body {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 24px 24px;
+    scrollbar-color: #c4cfdb transparent;
+    scrollbar-width: thin;
+  }
+
+  .el-dialog__body::-webkit-scrollbar { width: 6px; }
+  .el-dialog__body::-webkit-scrollbar-thumb { background: #c4cfdb; border-radius: 6px; }
+  .el-dialog__body::-webkit-scrollbar-track { background: transparent; }
+
+  .finance-actions {
+    position: sticky;
+    bottom: -24px;
+    z-index: 2;
+    margin-bottom: -24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--el-border-color-lighter);
+    background: var(--el-bg-color);
+  }
+}
+
+@media (max-width: 700px) {
+  .finance-workflow-record-body {
+    padding-right: 0;
+  }
+
+  .el-dialog.finance-workflow-record-dialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    width: calc(100vw - 24px) !important;
+
+    .el-dialog__header { padding: 16px 18px 12px; }
+    .el-dialog__title { display: block; padding-right: 20px; overflow-wrap: anywhere; line-height: 1.5; }
+    .el-dialog__body { padding: 0 18px 18px; }
+    .finance-actions { bottom: -18px; margin-bottom: -18px; }
+
+    .finance-action-summary .el-descriptions__table {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+
+      tbody, tr { display: contents; }
+      .el-descriptions__cell { display: block; min-width: 0; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+      .el-descriptions__label { grid-column: 1; white-space: nowrap; }
+      .el-descriptions__content { grid-column: 2; }
+    }
+  }
+
+}
+
+.finance-workflow-record-body, .finance-workflow-content {
+  [data-validation-field].is-error input[type='file'] { @include validation.file-input-error; }
+  [data-validation-field].is-error .el-checkbox__inner { border-color: var(--el-color-danger); }
+}
+
+// 操作区必须留在办理容器内，避免 sticky 负边距伸出局部加载遮罩。
+.el-dialog.finance-workflow-record-dialog .finance-action-dialog > .finance-actions {
+  bottom: 0;
+  margin: 0;
+  padding: 12px 0 0;
+}

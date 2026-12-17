@@ -1,0 +1,38 @@
+
+.return-review-alert {
+  margin-bottom: 16px;
+
+  :deep(.el-alert__description) {
+    white-space: pre-wrap;
+  }
+}
+
+.form-action-error {
+  margin-top: 16px;
+}
+
+.detail-add-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.required-marker {
+  color: var(--el-color-danger);
+}
+
+.directory-picker-input {
+  :deep(.el-input__wrapper),
+  :deep(.el-input__inner) {
+    cursor: pointer;
+  }
+}
+.review-heading {
+  padding: 14px 20px;
+  background: #fff;
+
+  h1 { margin: 0 0 6px; font-size: 18px; }
+  span { color: #586579; font-size: 12px; }
+}

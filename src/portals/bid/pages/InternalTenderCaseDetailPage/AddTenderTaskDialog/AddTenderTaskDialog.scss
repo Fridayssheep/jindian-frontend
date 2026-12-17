@@ -1,0 +1,6 @@
+.add-tender-task-form { margin-top: 18px; }
+.add-tender-task-form :deep(.el-select), .add-tender-task-form :deep(.el-date-editor) { width: 100%; }
+.add-tender-task-person-search { margin: 0 0 18px; }
+.add-tender-task-person-error { margin-bottom: 18px; }
+.add-tender-task-person-empty { margin: -6px 0 18px; color: var(--muted); font-size: 12px; }
+.task-option-meta { float: right; margin-left: 20px; color: var(--muted); font-size: 12px; }

@@ -1,0 +1,4 @@
+import type { Entrustment } from '../types'
+export function emptyEntrustment(): Entrustment {
+  return { id: '', code: '', status: '草稿', version: 0, client: '', phone: '', businessContact: '', department: '', entrustmentName: '', projectId: '', projectName: '', businessType: '', location: '', registrationUrl: '', registrationDeadline: '', questionDeadline: '', bondDeadline: '', openingDeadline: '', engineeringType: '', targetAmount: null, bondType: '', bondAmount: null, registrationFeeRequired: null, registrationFee: null, directorFree: null, ownerName: '', ownerContact: '', ownerPhone: '', tenderAgentName: '', tenderAgentContact: '', tenderAgentPhone: '', agencyName: '', agencyContact: '', agencyPhone: '', paymentMethod: '', qualifications: [], costs: [], attachments: [], submitter: '', source: '内部代填', createdAt: '', updatedAt: '', history: [], filingStatus: '未判定', tenderId: '' }
+}

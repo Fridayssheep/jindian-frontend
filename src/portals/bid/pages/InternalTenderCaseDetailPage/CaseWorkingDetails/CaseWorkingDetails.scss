@@ -1,0 +1,27 @@
+.working-context { margin: 0 0 14px; color: var(--el-text-color-secondary); }
+.working-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+  column-gap: 18px;
+}
+.working-edit-body {
+  overflow-y: auto;
+  max-height: 67vh;
+  padding: 0 8px 2px 2px;
+  :deep(.el-input-number), :deep(.el-select) { width: 100%; }
+}
+.working-detail-error { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.working-inline-error { color: var(--el-color-danger); }
+.working-qualifications {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--el-border-color);
+  legend { padding: 0 6px; font-weight: 600; }
+}
+.working-qualification-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}

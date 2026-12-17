@@ -1,0 +1,48 @@
+.task-finance-progress {
+  .task-finance-record-group + .task-finance-record-group { margin-top: 18px; }
+  h3 { margin: 10px 0; font-size: 13px; font-weight: 600; }
+  .el-alert { margin-bottom: 10px; }
+  .el-empty { padding: 12px 0; }
+}
+
+.task-finance-record-list { display: grid; gap: 8px; }
+
+.task-finance-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #e3e9f0);
+  border-radius: 6px;
+  background: #fff;
+
+  .task-finance-record-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-width: 0;
+    color: var(--muted, #718096);
+    font-size: 12px;
+  }
+
+  .task-finance-responsibility {
+    display: grid;
+    gap: 3px;
+    flex: 1 1 100%;
+    min-width: 0;
+
+    small { overflow-wrap: anywhere; }
+  }
+
+  strong { color: var(--text, #243247); font-size: 13px; }
+}
+
+.task-finance-events { padding-top: 4px; }
+
+@media (max-width: 640px) {
+  .task-finance-record { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .task-finance-record .task-finance-record-main { align-items: flex-start; flex-direction: column; gap: 6px; }
+}
