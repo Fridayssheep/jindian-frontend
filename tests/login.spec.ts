@@ -137,7 +137,20 @@ for (const portal of portals) {
     for (const width of [1366, 390, 320]) {
       await page.setViewportSize({ width, height: 844 })
       await expect(submit).toBeInViewport()
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      const layout = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+        fields: Array.from(document.querySelectorAll('.login-form input, .login-form button'), field => {
+          const { x, width } = field.getBoundingClientRect()
+          return { x, width }
+        }),
+      }))
+      expect(layout.width).toBe(width)
+      expect(layout.height).toBe(844)
+      expect(layout.fields).toHaveLength(3)
+      const [account, password, action] = layout.fields
+      expect(account).toEqual(action)
+      expect(password).toEqual(action)
       if (process.env.LOGIN_SCREENSHOTS) await page.screenshot({ path: `${process.env.LOGIN_SCREENSHOTS}/${portal.key}-${width}.png` })
     }
     expect(requests).toEqual([`GET ${me}`])
