@@ -45,3 +45,5 @@ EXTERNAL_ENTRUSTMENT_URL=http://127.0.0.1:14386 \
 ```
 
 Playwright 使用 Chromium 和模拟公开接口，覆盖短链接刷新、手机触控填写、费用和账户联动、增删资质与造价、校验及失败重试、回执、隐私边界和各列数的布局。旧版与新版在同一 Chromium 环境、相同部门与到期时间下的初始整页截图，在 360、768、1440 像素三种宽度逐像素一致。真实签发、数据库写入、主管审核和网关发布需另做联调。
+
+聚合站点在测试机使用普通构建生成 `dist/site` 后验证。`/e/<shortCode>`、`/e/preview/`、`/external/entrustment/` 和 `/external-entrustment/` 均返回 200 HTML，15 条外部委托回归全部通过。投标门户同源开发预览也已用独立端口启动，`/e/preview/` 和 `/external/entrustment/` 均返回 200 HTML。测试使用模拟公开接口，不代表真实后端写入或审核链路已联调。
