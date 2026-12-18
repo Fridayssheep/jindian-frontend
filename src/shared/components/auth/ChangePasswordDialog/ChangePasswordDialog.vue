@@ -90,7 +90,9 @@ async function submit(): Promise<void> {
     v-if="modelValue"
     :model-value="modelValue"
     title="修改密码"
-    width="min(420px, calc(100vw - 32px))"
+    class="change-password-dialog"
+    width="420px"
+    :style="{ maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box' }"
     append-to-body
     destroy-on-close
     :close-on-click-modal="!submitting"

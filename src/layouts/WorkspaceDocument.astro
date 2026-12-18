@@ -8,7 +8,8 @@ interface Props {
   title: string
 }
 const { portal, title } = Astro.props
-const loginUrl = process.env.JINDIAN_PORTAL === portal ? '/login.html' : `/${portal}/login.html`
+const isStandalone = Astro.url.pathname === '/' || Astro.url.pathname === '/login/'
+const loginUrl = isStandalone ? '/login.html' : `/${portal}/login.html`
 ---
 <!doctype html>
 <html lang="zh-CN" data-workspace={portal} data-login-url={loginUrl}>
