@@ -1,0 +1,3 @@
+@use '../../shared/styles/department-primary' as department;
+
+:root { @include department.primary(#9b6417); }

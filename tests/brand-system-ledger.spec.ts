@@ -1,0 +1,285 @@
+import { flowRow, obligationRow } from './helpers/systemLedgerData'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { brandActualLedgerAccount, brandLedgerBase, brandReceiptLedgerAccount, installBrandLedgerFixture } from './helpers/brandSystemLedgerFixture'
+const errors = new WeakMap<Page, string[]>()
+test.beforeEach(async ({ page }) => { const current: string[] = []; errors.set(page, current); page.on('pageerror', error => current.push(error.message)) })
+test.afterEach(async ({ page }) => { expect(errors.get(page)).toEqual([]) })
+const filter = (page: Page, label: string) => page.locator('.list-search-form .list-search-field').filter({ has: page.locator('label').filter({ hasText: new RegExp(`^${label}$`) }) }).first()
+async function select(page: Page, field: Locator, name: string) { await field.locator('.el-select').click(); await page.locator('.el-select-dropdown:visible').last().getByRole('option', { name, exact: true }).click() }
+const flow = (page: Page) => page.goto(`${brandLedgerBase}/#/finance/ledger`)
+const obligations = (page: Page) => page.goto(`${brandLedgerBase}/#/finance/ledger/obligations`)
+
+test('品牌两页分别保留本方筛选和页码，侧栏和浏览器返回保持正确上下文', async ({ page }) => {
+  const { requests } = await installBrandLedgerFixture(page)
+  await flow(page)
+  await expect(page.getByRole('button', { name: 'event-1', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await filter(page, '申请人账号').getByRole('textbox').fill('品牌经办人')
+  await page.getByRole('button', { name: '查询', exact: true }).click()
+  await expect.poll(() => requests.filter(url => url.pathname.endsWith('/system-ledger')).at(-1)?.searchParams.get('applicantKeyword')).toBe('品牌经办人')
+  await page.getByRole('button', { name: '下一页' }).click()
+  await expect(page.getByRole('button', { name: 'BR-second', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: '主体账户往来', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /主体账户往来/ })).toBeVisible()
+  await filter(page, '项目名称').getByRole('textbox').fill('监理项目')
+  await page.getByRole('button', { name: '查询', exact: true }).click()
+  await expect.poll(() => requests.filter(url => url.pathname.endsWith('/obligations')).at(-1)?.searchParams.get('projectName')).toBe('监理项目')
+  await page.goBack()
+  await expect(page).toHaveURL(/#\/finance\/ledger$/)
+  await expect(page.getByRole('button', { name: 'BR-second', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await expect(filter(page, '申请人账号').getByRole('textbox')).toHaveValue('品牌经办人')
+  await page.goForward()
+  await expect(page).toHaveURL(/#\/finance\/ledger\/obligations$/)
+  await expect(filter(page, '项目名称').getByRole('textbox')).toHaveValue('监理项目')
+  await expect(page.getByRole('heading', { name: /主体账户往来/ })).toBeVisible()
+})
+
+test('品牌切换台账页面时关闭上一页抽屉，责任直达返回仍使用本方往来页', async ({ page }) => {
+  await installBrandLedgerFixture(page)
+  await obligations(page)
+  await expect(page.getByRole('heading', { name: /主体账户往来/ })).toBeVisible()
+  await page.getByRole('link', { name: '系统台账', exact: true }).click()
+  await page.getByRole('button', { name: 'event-1', exact: true }).click()
+  await expect(page.getByTestId('system-ledger-detail-drawer')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: /主体账户往来/ })).toBeVisible()
+  await expect(page.locator('.el-drawer:visible')).toHaveCount(0)
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await page.goForward()
+  await expect(page.getByRole('heading', { name: /系统流水/ })).toBeVisible()
+  await expect(page.locator('.el-drawer:visible')).toHaveCount(0)
+  await page.goto('about:blank')
+  await page.goto(`${brandLedgerBase}/#/finance/obligations/obligation-1`)
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await page.locator('.el-drawer__close-btn:visible').click()
+  await expect(page).toHaveURL(/#\/finance\/ledger\/obligations$/)
+})
+
+test('品牌复用申请与事件混合流水、四项全量汇总，详情逐笔展示银行事实及原有审计分配', async ({ page }) => {
+  const { requests, denied } = await installBrandLedgerFixture(page)
+  await flow(page)
+  await expect(page.getByRole('button', { name: 'event-1', exact: true })).toBeVisible()
+  await expect(page.getByLabel('当前筛选结果汇总')).toContainText('76,543.21')
+  for (const label of ['请款总金额', '已确认付款', '收款总金额', '已确认收款']) await expect(page.getByText(label, { exact: true })).toBeVisible()
+  expect(requests.filter(url => url.pathname.endsWith('/system-ledger')).map(url => url.searchParams.get('sections'))).toEqual(['items,summary,options'])
+  await page.getByRole('button', { name: 'event-1', exact: true }).click()
+  const detail = page.getByTestId('system-ledger-detail-drawer')
+  await expect(detail.locator('.system-ledger-detail__event')).toHaveCount(2)
+  await expect(detail.getByText('第 1 笔 · 800.00')).toHaveCount(1)
+  await expect(detail.getByText('第 1 笔 · 175.00')).toHaveCount(1)
+  for (const [id, amount] of [['event-1', '800.00'], ['event-2', '175.00']] as const) {
+    const event = detail.locator('.system-ledger-detail__event').filter({ has: page.locator('.system-ledger-detail__event-heading > strong').filter({ hasText: new RegExp(`^${id}$`) }) })
+    const fact = (label: string) => event.locator('.system-ledger-detail__facts > div').filter({ has: page.locator('span').filter({ hasText: new RegExp(`^${label}$`) }) }).locator('strong')
+    await expect(fact('事件金额')).toHaveText(amount)
+    await expect(event.locator('.system-ledger-detail__bank-item .system-ledger-detail__event-heading > strong')).toHaveText(`第 1 笔 · ${amount}`)
+    const occurred = await fact('发生时间').allTextContents()
+    expect(occurred).toHaveLength(2)
+    expect(occurred[0]).toBe(occurred[1])
+    expect(occurred[0]).toContain('2026/11/8')
+    await expect(fact('确认时间')).toContainText('2026/11/8')
+  }
+  await expect(detail.getByText('已确认付款事实')).toHaveCount(2)
+  await expect(detail.getByText('WL202611130001', { exact: true })).toHaveCount(2)
+  await expect(detail.getByRole('button', { name: '查看来源登记' })).toBeVisible()
+  expect(denied).toEqual([])
+})
+
+test('品牌筛选只在提交时请求，同码分类按type区分；翻页仅取items不重算汇总', async ({ page }) => {
+  const { requests } = await installBrandLedgerFixture(page)
+  await flow(page)
+  await expect(page.getByRole('button', { name: 'event-1', exact: true })).toBeVisible()
+  const flowRequests = () => requests.filter(url => url.pathname.endsWith('/system-ledger') && url.searchParams.get('sections') !== 'options')
+  const initial = flowRequests().length
+  await page.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await filter(page, '申请人账号').getByRole('textbox').fill('品牌经办人')
+  await filter(page, '项目名称').getByRole('textbox').fill('品牌项目')
+  await select(page, filter(page, '实际收付款账户'), brandActualLedgerAccount)
+  await select(page, filter(page, '登记收款账户'), brandReceiptLedgerAccount)
+  await select(page, filter(page, '款项类型 / 到款类型'), '其他到款')
+  await select(page, filter(page, '收款业务类型'), '协作收款')
+  expect(flowRequests()).toHaveLength(initial)
+  await page.getByRole('button', { name: '查询', exact: true }).click()
+  await expect.poll(() => flowRequests().length).toBe(initial + 1)
+  const search = flowRequests().at(-1)!.searchParams
+  expect(Object.fromEntries(search)).toMatchObject({ applicantKeyword: '品牌经办人', projectName: '品牌项目', accountSelection: brandActualLedgerAccount, receiptAccountSelection: brandReceiptLedgerAccount, categoryType: 'FIN_INCOME_ARRIVAL', categoryCode: 'SHARED', subcategoryCode: 'RECEIPT' })
+  await page.getByRole('button', { name: '下一页' }).click()
+  await expect(page.getByRole('button', { name: 'BR-second', exact: true })).toBeVisible()
+  expect(requests.filter(url => url.pathname.endsWith('/system-ledger')).at(-1)!.searchParams.get('sections')).toBe('items')
+  await expect(page.getByLabel('当前筛选结果汇总')).toContainText('76,543.21')
+  await page.getByRole('button', { name: '重置', exact: true }).click()
+  await expect(filter(page, '申请人账号').getByRole('textbox')).toHaveValue('')
+})
+
+test('品牌主体候选包括核算主体，未选择时分组展示，选择后显示有符号净额和空结果零额', async ({ page }) => {
+  const { state, requests } = await installBrandLedgerFixture(page)
+  await obligations(page)
+  await expect(page.getByText('按往来主体汇总')).toBeVisible()
+  await expect(page.locator('.ledger-counterparty-summary')).toContainText('+700.00')
+  await expect(page.getByLabel('当前筛选结果汇总')).toContainText('选择往来主体后按净额展示')
+  await select(page, filter(page, '往来主体'), '协作运营中心（部门核算主体）')
+  await page.getByRole('button', { name: '查询', exact: true }).click()
+  await expect(page.getByText('按往来主体汇总')).toHaveCount(0)
+  await expect(page.getByLabel('当前筛选结果汇总')).toContainText('+700.00')
+  expect(requests.filter(url => url.pathname.endsWith('/obligations')).at(-1)!.searchParams.get('counterpartyKind')).toBe('SUBJECT')
+  state.empty = true
+  await page.getByRole('button', { name: '刷新', exact: true }).click()
+  await expect(page.locator('.ledger-stat strong')).toHaveText(['0.00', '0.00', '0.00'])
+  await expect(page.getByText('当前授权范围内暂无主体往来责任。')).toBeVisible()
+})
+
+test('品牌往来使用通用分类和状态筛选，完整详情保留任务、来源申请与操作历史', async ({ page }) => {
+  const { requests, denied } = await installBrandLedgerFixture(page)
+  await obligations(page)
+  await page.getByRole('button', { name: '更多筛选', exact: true }).click()
+  await select(page, filter(page, '是否结清'), '已并入其他往来')
+  await select(page, filter(page, '款项类型 / 到款类型'), '其他到款')
+  await filter(page, '项目名称').getByRole('textbox').fill('授权监理项目')
+  await page.getByRole('button', { name: '查询', exact: true }).click()
+  await expect.poll(() => requests.filter(url => url.pathname.endsWith('/obligations')).length).toBe(2)
+  expect(Object.fromEntries(requests.filter(url => url.pathname.endsWith('/obligations')).at(-1)!.searchParams)).toMatchObject({ state: 'MERGED', categoryType: 'FIN_INCOME_ARRIVAL', projectName: '授权监理项目' })
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  const detail = page.getByTestId('obligation-detail-drawer')
+  await expect(detail).toContainText('测试客户')
+  await expect(detail).toContainText('品牌责任终点建账')
+  await expect(detail).toContainText('品牌操作员')
+  await expect(detail).toContainText('品牌监理保证金')
+  await expect(detail.getByRole('button', { name: '查看申请' })).toBeVisible()
+  expect(denied).toEqual([])
+})
+
+for (const [taskType, resource] of [['SUPERVISION_PERFORMANCE_BOND_PAYMENT', 'payment-requests'], ['BOND_REFUND', 'income-registrations']] as const) test(`品牌往来${taskType}来源根据真实任务类型进入本方登记并携带taskId`, async ({ page }) => {
+  const { denied } = await installBrandLedgerFixture(page)
+  await page.route('**/api/internal/task-assistance/tasks/supervision-task-1', route => route.fulfill({ json: { sourceIdentity: { taskId: 'supervision-task-1', primaryTaskId: 'primary-1', projectId: 'project-1', primaryTaskTypeCode: taskType.startsWith('SUPERVISION') ? 'SUPERVISION' : 'TENDER', taskTypeCode: taskType }, taskName: '获准任务来源', projectName: '本方项目', allowedActions: [], fundsResults: [] } }))
+  await obligations(page)
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await page.getByTestId('obligation-detail-drawer').getByRole('button', { name: '查看任务登记' }).click()
+  await expect(page).toHaveURL(new RegExp(`#/finance/${resource}\\?taskId=supervision-task-1$`))
+  expect(denied).toEqual([])
+})
+
+test('品牌旧query入口迁到独立往来页，责任直达可刷新且后续净额责任留在本门户', async ({ page }) => {
+  await installBrandLedgerFixture(page)
+  await page.goto(`${brandLedgerBase}/#/finance/ledger?view=obligations`)
+  await expect(page).toHaveURL(/#\/finance\/ledger\/obligations$/)
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await page.getByTestId('obligation-detail-drawer').getByRole('button', { name: 'WL202611130002' }).click()
+  await expect(page).toHaveURL(/#\/finance\/obligations\/net-obligation$/)
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await page.reload()
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await expect(page.getByTestId('obligation-detail-drawer')).toContainText('测试品牌')
+  await expect(page.getByTestId('obligation-detail-drawer')).toContainText('测试客户')
+})
+
+for (const scenario of ['flow', 'page', 'obligations'] as const) test(`品牌${scenario}刷新失败隐藏旧列表和汇总，允许重试`, async ({ page }) => {
+  const { state } = await installBrandLedgerFixture(page)
+  await (scenario === 'obligations' ? obligations(page) : flow(page))
+  await expect(page.locator('.el-table__body tbody tr')).not.toHaveCount(0)
+  state.fail = scenario
+  if (scenario === 'page') await page.getByRole('button', { name: '下一页' }).click()
+  else await page.getByRole('button', { name: '刷新', exact: true }).click()
+  await expect(page.getByText(scenario === 'obligations' ? '主体账户往来暂时无法完整读取，请刷新后重试。' : '品牌台账暂时不可用。', { exact: true })).toBeVisible()
+  await expect(page.locator('.ledger-summary-cards, .ledger-records')).toHaveCount(0)
+  await expect(page.locator('.finance-ledger-view .el-table__body tbody tr')).toHaveCount(0)
+  await expect(page.getByLabel('当前筛选结果汇总')).toHaveCount(0)
+  state.fail = ''
+  await page.getByRole('button', { name: '重试', exact: true }).click()
+  await expect(page.locator('.finance-ledger-view .el-table__body tbody tr')).not.toHaveCount(0)
+})
+
+test('品牌单笔事件失败隔离，重试恢复；明确分配读取失败不伪装没有记录', async ({ page }) => {
+  const { state } = await installBrandLedgerFixture(page)
+  state.failEvent = 'event-2'; state.failTrace = true
+  await flow(page)
+  await page.getByRole('button', { name: 'event-1', exact: true }).click()
+  const detail = page.getByTestId('system-ledger-detail-drawer')
+  await expect(detail.getByText('第 1 笔 · 800.00')).toHaveCount(1)
+  await expect(detail.getByText('第 1 笔 · 175.00')).toHaveCount(0)
+  await expect(detail.locator('.system-ledger-detail__event').nth(1).getByText('该笔银行流水暂时不可读取。')).toHaveCount(2)
+  await expect(detail.getByText('明确分配暂时不可读取。')).toHaveCount(1)
+  state.failEvent = ''; state.failTrace = false
+  await detail.getByRole('button', { name: '重试', exact: true }).click()
+  await expect(detail.getByText('第 1 笔 · 800.00')).toHaveCount(1)
+  await expect(detail.getByText('第 1 笔 · 175.00')).toHaveCount(1)
+  await expect(detail.getByText('WL202611130001', { exact: true })).toHaveCount(2)
+})
+
+test('品牌责任详情拒绝后不展示旧缓存，字典错误可刷新恢复', async ({ page }) => {
+  const { state } = await installBrandLedgerFixture(page)
+  await obligations(page)
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await page.locator('.el-drawer__close-btn:visible').click()
+  state.failDetail = true
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await expect(page.getByText('当前品牌没有这条责任的访问权限。')).toBeVisible()
+  await expect(page.getByTestId('obligation-detail-drawer')).toHaveCount(0)
+  await page.locator('.el-drawer__close-btn:visible').click()
+  state.failDictionary = true
+  await page.getByRole('button', { name: '刷新', exact: true }).click()
+  await expect(page.getByText('主体往来分类字典暂时无法读取，分类筛选项不完整，请刷新后重试。')).toBeVisible()
+  state.failDictionary = false
+  await page.getByRole('button', { name: '重试', exact: true }).click()
+  await expect(page.getByText('主体往来分类字典暂时无法读取，分类筛选项不完整，请刷新后重试。')).toHaveCount(0)
+})
+
+test('品牌台账来源登记导航依据workflow kind/id', async ({ page }) => {
+  await installBrandLedgerFixture(page)
+  await flow(page)
+  await page.getByRole('button', { name: 'event-1', exact: true }).click()
+  await page.getByRole('button', { name: '查看来源登记' }).click()
+  await expect(page).toHaveURL(/#\/finance\/payment-requests\/brand-payment-1$/)
+})
+
+
+test('品牌共享台账桌面和窄屏视图保留可读筛选与抽屉', async ({ page }) => {
+  await installBrandLedgerFixture(page)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await flow(page)
+  await expect(page.getByRole('button', { name: 'event-1', exact: true })).toBeVisible()
+  await page.screenshot({ path: 'test-results/brand-ledger-visuals/flows-desktop.png', fullPage: true, animations: 'disabled' })
+  await page.getByRole('button', { name: 'event-1', exact: true }).click()
+  await expect(page.getByTestId('system-ledger-detail-drawer').getByText('第 1 笔 · 800.00')).toHaveCount(1)
+  await expect(page.getByTestId('system-ledger-detail-drawer').getByText('第 1 笔 · 175.00')).toHaveCount(1)
+  await expect.poll(async () => { const box = await page.locator('.el-drawer:visible').boundingBox(); return Math.round((box?.x || 0) + (box?.width || 0)) }).toBe(1440)
+  await page.screenshot({ path: 'test-results/brand-ledger-visuals/flow-detail-desktop.png', animations: 'disabled' })
+  await page.locator('.el-drawer__close-btn:visible').click()
+  await expect(page.locator('.el-drawer:visible')).toHaveCount(0)
+  await obligations(page)
+  await expect(page.getByText('按往来主体汇总')).toBeVisible()
+  await page.screenshot({ path: 'test-results/brand-ledger-visuals/obligations-desktop.png', fullPage: true, animations: 'disabled' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.getByRole('button', { name: '查询', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391)
+  await page.screenshot({ path: 'test-results/brand-ledger-visuals/obligations-mobile.png', fullPage: true, animations: 'disabled' })
+  await page.getByRole('button', { name: '查看往来', exact: true }).click()
+  await expect(page.getByTestId('obligation-detail-drawer')).toBeVisible()
+  await expect.poll(async () => Math.round((await page.locator('.el-drawer:visible').boundingBox())?.x || 0)).toBe(0)
+  await page.screenshot({ path: 'test-results/brand-ledger-visuals/obligation-detail-mobile.png', animations: 'disabled' })
+})
+
+
+for (const invalid of ['flow-amount', 'summary-amount', 'obligation-balance'] as const) test(`品牌公共台账拒绝${invalid}空金额，不将缺失资料显示为零`, async ({ page }) => {
+  await installBrandLedgerFixture(page)
+  const ledgerOptions = { ledgerKinds: [], statuses: [], statusesByLedgerKind: { PAYMENT: [], INCOME: [] } }
+  if (invalid === 'obligation-balance') {
+    const known = obligationRow()
+    await page.route(url => url.pathname === '/api/internal/finance/obligations', route => route.fulfill({ json: {
+      page: { items: [{ ...known, obligation: { ...known.obligation, remainingAmount: null } }], page: 1, pageSize: 10, total: 1 },
+      summary: { total: 1, receivable: 100, payable: 0, openAmount: 100, settledAmount: 0, openReceivable: 100, openPayable: 0, byCounterparty: [] }, subjects: [], counterparties: [],
+    } }))
+    await obligations(page)
+    await expect(page.getByText('主体账户往来暂时无法完整读取，请刷新后重试。')).toBeVisible()
+  } else {
+    await page.route(url => url.pathname === '/api/internal/finance/system-ledger', route => route.fulfill({ json: {
+      page: { items: [flowRow('invalid-null', invalid === 'flow-amount' ? { requestedAmount: null, eventAmount: null } : {})], page: 1, pageSize: 10, total: 1 },
+      summary: { paymentRequests: invalid === 'summary-amount' ? null : 100, confirmedPayments: 0, incomeRequests: 0, confirmedIncome: 0 }, options: ledgerOptions,
+    } }))
+    await flow(page)
+    await expect(page.getByText(invalid === 'flow-amount' ? '系统流水响应格式无效，请刷新后重试。' : '系统流水汇总响应格式无效，请刷新后重试。')).toBeVisible()
+  }
+  await expect(page.locator('.finance-ledger-view .el-table__body tbody tr')).toHaveCount(0)
+  await expect(page.getByLabel('当前筛选结果汇总')).toHaveCount(0)
+})

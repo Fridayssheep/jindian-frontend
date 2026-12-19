@@ -1,0 +1,6 @@
+@use '../../../../shared/styles/directory-feedback' as feedback;
+@include feedback.directory-feedback;
+
+.department-people { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; }
+.department-people :deep(.people-list) { display: flex; flex-direction: column; gap: 16px; }
+.department-people :deep(.people-list__stats) { flex-wrap: wrap; }

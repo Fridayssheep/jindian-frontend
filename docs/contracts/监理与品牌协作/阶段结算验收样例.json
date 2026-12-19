@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "description": "用户提供的七步阶段结算案例，全部金额为元；X01 独立确认，本轮留到第六步；不导入生产数据库",
+  "currencyCode": "CNY",
+  "contractAmount": "1000000.00",
+  "opening": {"operationsBank": "0.00", "brandBank": "0.00", "receivable": "0.00", "payable": "0.00"},
+  "cashFacts": [
+    {"id": "C01", "step": 1, "subject": "运营中心", "income": "20000.00", "expense": "0.00"},
+    {"id": "C02", "step": 2, "subject": "品牌公司", "income": "0.00", "expense": "20000.00"},
+    {"id": "C03", "step": 3, "subject": "运营中心", "income": "0.00", "expense": "50000.00"},
+    {"id": "C04", "step": 4, "subject": "品牌公司", "income": "0.00", "expense": "50000.00"},
+    {"id": "C05", "step": 5, "subject": "品牌公司", "income": "500000.00", "expense": "0.00"},
+    {"id": "C07", "step": 7, "subject": "品牌公司", "income": "0.00", "expense": "175000.00", "relatedWriteOffs": ["X04", "X05", "Y02"]}
+  ],
+  "originalObligations": [
+    {"id": "O01", "step": 1, "subject": "运营中心", "counterparty": "挂靠公司", "direction": "PAYABLE", "amount": "20000.00"},
+    {"id": "O02", "step": 2, "subject": "运营中心", "counterparty": "品牌公司", "direction": "PAYABLE", "amount": "20000.00"},
+    {"id": "O03", "step": 2, "subject": "运营中心", "counterparty": "挂靠公司", "direction": "RECEIVABLE", "amount": "20000.00"},
+    {"id": "O04", "step": 3, "subject": "运营中心", "counterparty": "挂靠公司", "direction": "RECEIVABLE", "amount": "50000.00"},
+    {"id": "O05", "step": 4, "subject": "运营中心", "counterparty": "品牌公司", "direction": "PAYABLE", "amount": "50000.00"},
+    {"id": "O06", "step": 4, "subject": "运营中心", "counterparty": "挂靠公司", "direction": "RECEIVABLE", "amount": "50000.00"},
+    {"id": "O07", "step": 5, "subject": "运营中心", "counterparty": "品牌公司", "direction": "RECEIVABLE", "amount": "450000.00"},
+    {"id": "O08", "step": 5, "subject": "运营中心", "counterparty": "商务部", "direction": "PAYABLE", "amount": "25000.00"},
+    {"id": "O09", "step": 5, "subject": "运营中心", "counterparty": "挂靠公司", "direction": "PAYABLE", "amount": "375000.00"},
+    {"id": "B01", "step": 2, "subject": "品牌公司", "counterparty": "运营中心", "direction": "RECEIVABLE", "amount": "20000.00"},
+    {"id": "B02", "step": 4, "subject": "品牌公司", "counterparty": "运营中心", "direction": "RECEIVABLE", "amount": "50000.00"},
+    {"id": "B03", "step": 5, "subject": "品牌公司", "counterparty": "运营中心", "direction": "PAYABLE", "amount": "450000.00"}
+  ],
+  "expectedSteps": [
+    {"step": 1, "operationsBank": "20000.00", "brandBank": "0.00", "operationsToBrand": {"receivable": "0.00", "payable": "0.00"}, "brandToOperations": {"receivable": "0.00", "payable": "0.00"}},
+    {"step": 2, "operationsBank": "20000.00", "brandBank": "-20000.00", "operationsToBrand": {"receivable": "0.00", "payable": "20000.00"}, "brandToOperations": {"receivable": "20000.00", "payable": "0.00"}},
+    {"step": 3, "operationsBank": "-30000.00", "brandBank": "-20000.00", "operationsToBrand": {"receivable": "0.00", "payable": "20000.00"}, "brandToOperations": {"receivable": "20000.00", "payable": "0.00"}},
+    {"step": 4, "operationsBank": "-30000.00", "brandBank": "-70000.00", "operationsToBrand": {"receivable": "0.00", "payable": "70000.00"}, "brandToOperations": {"receivable": "70000.00", "payable": "0.00"}},
+    {"step": 5, "operationsBank": "-30000.00", "brandBank": "430000.00", "operationsToBrand": {"receivable": "450000.00", "payable": "70000.00"}, "brandToOperations": {"receivable": "70000.00", "payable": "450000.00"}},
+    {"step": 6, "operationsBank": "-30000.00", "brandBank": "430000.00", "operationsToBrand": {"receivable": "380000.00", "payable": "0.00"}, "brandToOperations": {"receivable": "0.00", "payable": "380000.00"}},
+    {"step": 7, "operationsBank": "-30000.00", "brandBank": "255000.00", "operationsToBrand": {"receivable": "205000.00", "payable": "0.00"}, "brandToOperations": {"receivable": "0.00", "payable": "205000.00"}}
+  ],
+  "distribution": {"basis": "500000.00", "brandShare": "50000.00", "operationsShare": "50000.00", "businessShare": "25000.00", "affiliateShare": "375000.00", "affiliateCosts": "100000.00", "affiliateRetention": "100000.00", "affiliatePayment": "175000.00"},
+  "writeOffs": [
+    {"id": "X01", "step": 6, "subject": "运营中心", "counterparty": "挂靠公司", "allocations": [{"source": "O03", "direction": "RECEIVABLE", "amount": "20000.00"}, {"source": "O01", "direction": "PAYABLE", "amount": "20000.00"}]},
+    {"id": "X02", "step": 6, "subject": "运营中心", "counterparty": "品牌公司", "allocations": [{"source": "O07", "direction": "RECEIVABLE", "amount": "70000.00"}, {"source": "O02", "direction": "PAYABLE", "amount": "20000.00"}, {"source": "O05", "direction": "PAYABLE", "amount": "50000.00"}]},
+    {"id": "X03", "step": 6, "subject": "运营中心", "counterparty": "挂靠公司", "allocations": [{"source": "O04", "direction": "RECEIVABLE", "amount": "50000.00"}, {"source": "O06", "direction": "RECEIVABLE", "amount": "50000.00"}, {"source": "O09", "direction": "PAYABLE", "amount": "100000.00"}]},
+    {"id": "Y01", "step": 6, "subject": "品牌公司", "counterparty": "运营中心", "allocations": [{"source": "B01", "direction": "RECEIVABLE", "amount": "20000.00"}, {"source": "B02", "direction": "RECEIVABLE", "amount": "50000.00"}, {"source": "B03", "direction": "PAYABLE", "amount": "70000.00"}]},
+    {"id": "X04", "step": 7, "subject": "运营中心", "counterparty": "品牌公司", "allocations": [{"source": "O07", "direction": "RECEIVABLE", "amount": "175000.00"}]},
+    {"id": "X05", "step": 7, "subject": "运营中心", "counterparty": "挂靠公司", "allocations": [{"source": "O09", "direction": "PAYABLE", "amount": "175000.00"}]},
+    {"id": "Y02", "step": 7, "subject": "品牌公司", "counterparty": "运营中心", "allocations": [{"source": "B03", "direction": "PAYABLE", "amount": "175000.00"}]}
+  ],
+  "expectedFinalBalances": [
+    {"subject": "运营中心", "counterparty": "品牌公司", "receivable": "205000.00", "payable": "0.00"},
+    {"subject": "运营中心", "counterparty": "挂靠公司", "receivable": "0.00", "payable": "100000.00"},
+    {"subject": "运营中心", "counterparty": "商务部", "receivable": "0.00", "payable": "25000.00"},
+    {"subject": "品牌公司", "counterparty": "运营中心", "receivable": "0.00", "payable": "205000.00"}
+  ],
+  "expectedStageStatus": "STAGE_SETTLED_WITH_OPEN_ITEMS",
+  "expectedProjectClosed": false
+}

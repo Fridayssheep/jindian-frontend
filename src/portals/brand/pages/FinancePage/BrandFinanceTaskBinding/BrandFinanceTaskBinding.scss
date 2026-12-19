@@ -1,0 +1,19 @@
+.brand-task-picker-types { margin-bottom: 14px; }
+
+.brand-income-task-binding {
+  .prototype-detail-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 20px 0 10px; color: var(--el-text-color-primary); font-size: 15px; font-weight: 600; }
+  .prototype-detail-title small { color: var(--el-text-color-secondary); font-size: 12px; font-weight: 400; }
+  .prototype-expense-table { width: 100%; --el-table-header-bg-color: var(--el-fill-color-light); }
+}
+.brand-task-binding__note { margin: 6px 0 0; color: var(--el-color-warning-dark-2); font-size: 13px; }
+
+.brand-task-picker-summary {
+  margin: 12px 0 16px; padding: 14px 16px; border-radius: 6px; background: var(--el-fill-color-light);
+  > div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  strong, p { overflow-wrap: anywhere; }
+  p { margin: 8px 0 0; color: var(--el-text-color-secondary); font-size: 13px; line-height: 1.6; }
+}
+.brand-task-picker-code { display: block; color: var(--el-text-color-secondary); font-size: 12px; }
+.brand-task-picker-blocked { color: var(--el-color-warning-dark-2); }
+.brand-task-picker-details { margin-top: 18px; }
+.brand-task-picker-record-link { color: var(--el-color-primary); text-decoration: none; }
