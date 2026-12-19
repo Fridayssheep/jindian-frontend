@@ -1,0 +1,261 @@
+[
+  {
+    "file": "src/portals/admin/components/AdminAuthorizationStatus/AdminAuthorizationStatus.vue",
+    "tag": "el-button",
+    "label": "",
+    "count": 2,
+    "reason": "门户授权刷新和移动端状态入口，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/admin/components/management/BusinessDictionaryWorkspace/BusinessDictionaryWorkspace.vue",
+    "tag": "el-button",
+    "label": "{{ row.referenceRows }} 条",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/components/FinanceTabs/FinanceTabs.vue",
+    "tag": "button",
+    "label": "{{ tab.label }}",
+    "count": 1,
+    "reason": "页签/面包屑切换，保留选中态和导航结构"
+  },
+  {
+    "file": "src/portals/bid/components/InternalSessionControl/InternalSessionControl.vue",
+    "tag": "el-button",
+    "label": "退出联调",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/components/InternalSessionControl/InternalSessionControl.vue",
+    "tag": "el-button",
+    "label": "连接后端",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/components/entrustment/EntrustmentRecords/EntrustmentRecords.vue",
+    "tag": "el-button",
+    "label": "{{ row.code }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/components/entrustment/EntrustmentRecords/EntrustmentRecords.vue",
+    "tag": "el-button",
+    "label": "{{ row.linkedCaseName || '投标任务名称待补充' }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/layouts/AppLayout/AppLayout.vue",
+    "tag": "button",
+    "label": "",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/layouts/AppLayout/AppLayout.vue",
+    "tag": "button",
+    "label": "{{ group.name }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/layouts/AppLayout/AppLayout.vue",
+    "tag": "router-link",
+    "label": "{{ item.label }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/layouts/AppLayout/AppLayout.vue",
+    "tag": "router-link",
+    "label": "{{ crumb.label }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/portals/bid/pages/UserManualPage/UserManualPage.vue",
+    "tag": "button",
+    "label": "{{ section[1] }}",
+    "count": 1,
+    "reason": "手册章节导航，在站内阅读区定位正文并显示当前章节"
+  },
+  {
+    "file": "src/portals/bid/pages/ContractTrackingPage/ContractTrackingPage.vue",
+    "tag": "el-button",
+    "label": "{{ fact.sourceCaseCode }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/ContractTrackingPage/ContractTrackingPage.vue",
+    "tag": "el-button",
+    "label": "{{ row.sourceCaseCode }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/FinancePage/IncomeRegistrationWorkspace/IncomeRegistrationWorkspace.vue",
+    "tag": "el-button",
+    "label": "{{ secondaryTaskName(item.taskId,item.taskName) }} · 查看",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/FinancePage/PaymentRequestWorkspace/PaymentRequestWorkspace.vue",
+    "tag": "button",
+    "label": "{{ caseDisplay(row) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/InternalTenderCaseListPage/InternalTenderCaseListPage.vue",
+    "tag": "el-button",
+    "label": "{{ row.caseName || row.projectName || '名称待补充' }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/InternalTenderTaskListPage/InternalTenderTaskListPage.vue",
+    "tag": "el-button",
+    "label": "{{ safeText(row.name) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/InternalTenderTaskListPage/InternalTenderTaskListPage.vue",
+    "tag": "button",
+    "label": "{{ safeText(row.caseCode || row.caseId) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/InternalTenderTaskManagementPage/InternalTenderTaskManagementPage.vue",
+    "tag": "el-button",
+    "label": "{{ safeText(row.name) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/PeoplePage/PeoplePage.vue",
+    "tag": "el-button",
+    "label": "{{ row.displayName }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/ProjectFilingTasksPage/ProjectFilingTasksPage.vue",
+    "tag": "el-button",
+    "label": "{{ safeText(row.code || '编号待补充') }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/ProjectListPage/ProjectListPage.vue",
+    "tag": "button",
+    "label": "{{ row.fields['项目号'] }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/portals/bid/pages/ProjectListPage/ProjectListPage.vue",
+    "tag": "button",
+    "label": "{{ row.fields['项目名称'] }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/shared/components/PortalBackButton/PortalBackButton.vue",
+    "tag": "el-button",
+    "label": "返回",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/PortalFrame/PortalFrame.vue",
+    "tag": "router-link",
+    "label": "{{ title }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/PortalShell/PortalShell.vue",
+    "tag": "el-button",
+    "label": "",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/PortalSidebar/PortalSidebar.vue",
+    "tag": "button",
+    "label": "",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/PortalSidebar/PortalSidebar.vue",
+    "tag": "button",
+    "label": "{{ group.name }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/PortalSidebar/PortalSidebar.vue",
+    "tag": "router-link",
+    "label": "{{ item.label }}",
+    "count": 1,
+    "reason": "门户导航、登录/会话、返回、环境或折叠控件，使用既有壳层外观"
+  },
+  {
+    "file": "src/shared/components/finance/FinanceBreadcrumbSwitch/FinanceBreadcrumbSwitch.vue",
+    "tag": "button",
+    "label": "{{ item.label }}",
+    "count": 1,
+    "reason": "页签/面包屑切换，保留选中态和导航结构"
+  },
+  {
+    "file": "src/shared/pages/finance/AccountSetManagement/PersonalPayeeDirectory/PersonalPayeeDirectory.vue",
+    "tag": "button",
+    "label": "",
+    "count": 2,
+    "reason": "原生隐藏提交控件，用于现有表单 Enter 提交，无可见按钮外观"
+  },
+  {
+    "file": "src/shared/pages/finance/AccountSetManagement/AccountSetManagement.vue",
+    "tag": "button",
+    "label": "",
+    "count": 5,
+    "reason": "原生隐藏提交控件，用于现有表单 Enter 提交，无可见按钮外观"
+  },
+  {
+    "file": "src/shared/pages/finance/FinanceWorkspaceView/FinanceWorkspaceView.vue",
+    "tag": "el-button",
+    "label": "{{ number(row) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/shared/pages/finance/SystemLedgerWorkspaceView/SystemLedgerWorkspaceView.vue",
+    "tag": "el-button",
+    "label": "{{ flowApplicationNumber(systemLedgerRow(row)) }}",
+    "count": 1,
+    "reason": "数据名称、编号、文件名或引用数量导航，保留内容链接与长文本换行"
+  },
+  {
+    "file": "src/shared/pages/documents/DocumentCenterView/DocumentCenterView.vue",
+    "tag": "button",
+    "label": "{{ row.document.name }}",
+    "count": 1,
+    "reason": "点击文档标题打开对应详情"
+  },
+  {
+    "file": "src/portals/operations/pages/OperationsTaskDetailPage/OperationsPaymentDetails/OperationsPaymentDetails.vue",
+    "tag": "a",
+    "label": "{{ file.originalFilename }}",
+    "count": 1,
+    "reason": "固定版本文件名下载使用原生同源链接，保留服务端流式传输，避免整包读取到前端内存"
+  }
+]
