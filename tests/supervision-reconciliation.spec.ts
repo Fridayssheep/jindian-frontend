@@ -1,5 +1,5 @@
 import { completeOperationsPlan, completeBrandPlan } from './helpers/financePlanSteps'
-import acceptance from '../docs/contracts/监理与品牌协作/阶段结算验收样例.json' with { type: 'json' }
+import acceptance from './fixtures/contracts/监理与品牌协作/阶段结算验收样例.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 import { confirmBrandSupervisionAction, getBrandSupervisionTask } from '../src/portals/brand/services/brandSupervision'
 import { brandSupervisionActions, brandSupervisionTotals } from '../src/portals/brand/services/brandSupervisionModel'
